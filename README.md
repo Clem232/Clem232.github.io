@@ -19,7 +19,7 @@ Chaque projet fait avec l'IA le précise sur sa page.
 - `project.html`, `script.js` : les pages projet (contenus dans `projectDetails`), la langue, le thème, la taille du texte
 - `diaporama.html` : une sélection de projets en diaporama
 - `outils.html` : la boîte à outils, une page courte (pourquoi, comment, liens vers `workplace/`)
-- `loader.js` : l'écran de chargement, une fleur à l'encre qui se dessine puis se colore à l'aquarelle (dessins dans `assets/*-original.jpg`)
+- `loader.js` : l'écran de chargement, une fleur à l'encre qui se dessine puis se colore à l'aquarelle (dessins dans `assets/botanical/`)
 - `portfolio.css` : une seule encre sur deux papiers
 - `workplace/` : la boîte à outils (images, PDF, couleurs), qui tourne dans le navigateur
 

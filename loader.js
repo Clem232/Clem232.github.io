@@ -1,19 +1,19 @@
 // Écran de chargement : une fleur à l'encre se dessine trait par trait, depuis la tige,
 // puis l'aquarelle se pose sur les fleurs et les feuilles. La page se découvre quand elle est prête.
-// Les dessins (assets/*-original.jpg) sont relus ici : le trait est recalculé dans l'encre du site.
+// Les dessins (assets/botanical/*.webp, fond transparent) sont relus ici : le trait est recalculé dans l'encre du site.
 (() => {
 	const root = document.documentElement;
 	const veil = document.querySelector(".loader");
 	if (!veil || !root.classList.contains("has-loader")) return;
 
 	const FLOWERS = [
-		{ src: "assets/botanical-flowers-original.jpg" },
-		{ src: "assets/calla-lilies-original.jpg" },
-		{ src: "assets/ink-dahlia-original.jpg" },
-		{ src: "assets/ink-flower-branch-original.jpg" },
-		{ src: "assets/leafy-willow-original.jpg" },
-		{ src: "assets/water-lilies-original.jpg" },
-		{ src: "assets/wild-daisies-original.jpg", crop: 0.07 }
+		{ src: "assets/botanical/botanical-flowers.webp" },
+		{ src: "assets/botanical/calla-lilies.webp" },
+		{ src: "assets/botanical/ink-dahlia.webp" },
+		{ src: "assets/botanical/ink-flower-branch.webp" },
+		{ src: "assets/botanical/leafy-willow.webp" },
+		{ src: "assets/botanical/water-lilies.webp" },
+		{ src: "assets/botanical/wild-daisies.webp", crop: 0.07 }
 	];
 	const PETALS = ["#e0778f", "#eea33a", "#8f7bd0", "#4e95d0", "#d8628c", "#f0c03c"];
 	const LEAVES = ["#6da876", "#4f9f92", "#93ad58"];
