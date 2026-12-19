@@ -1,7 +1,6 @@
-# Photos de travail non utilisées par Overflowing Palette (environ 33 Mo) : gardées sur le PC, pas mises en ligne
-assets/05/img/*
-!assets/05/img/tuto.jpg
-assets/05/assets/img/
+# Overflowing Palette, retiré du site : gardé sur le PC, pas mis en ligne
+assets/05/
+assets/img/overflowing-*
 
 # Anciennes images que le site n'utilise plus
 assets/img/image 11.png

@@ -306,6 +306,29 @@ button:hover { text-decoration-thickness: 2px; }
 .case-note { grid-column: 5 / span 6; max-width: 34em; margin: clamp(1.2rem, 4vh, 2.4rem) 0 clamp(1.6rem, 5vh, 3rem); padding-top: 0.8rem; border-top: 2px solid currentColor; }
 .case-note h2 { margin-bottom: 0.4rem; font-size: 1.42rem; font-weight: 700; line-height: 1.2; }
 .case-note p { font-size: clamp(1.12rem, 1.6vw, 1.3rem); line-height: 1.42; }
+.case-step { grid-column: 5 / span 7; margin: clamp(2.6rem, 9vh, 5.5rem) 0 1rem; font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 300; line-height: 1.08; }
+.case-body > .case-step:first-child { margin-top: 0; }
+
+/* Boîte à outils : une liste plutôt que des planches */
+.tool-list { grid-column: 3 / -1; margin: clamp(1.6rem, 5vh, 3rem) 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); }
+.tool {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+	column-gap: var(--column-gap);
+	align-items: baseline;
+	padding: 0.9rem 0.6rem;
+	border-top: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+	text-decoration: none;
+	transition: background-color 0.25s ease;
+}
+.tool:first-child { border-top: 2px solid currentColor; }
+.tool strong { font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 300; line-height: 1.15; }
+.tool span { line-height: 1.4; }
+.tool em { color: var(--ink-soft); font-size: 0.94rem; }
+.tool:hover { background-color: color-mix(in srgb, var(--ink) 7%, transparent); }
+.tool:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.project-page[data-layout="outils"] .case-note { grid-column: 3 / span 8; max-width: 46rem; }
+.project-page[data-layout="outils"] .case-note p { font-size: clamp(1.42rem, 2.5vw, 2rem); font-weight: 300; line-height: 1.26; }
 
 .plate { grid-column: 3 / -1; margin: clamp(1.6rem, 5vh, 3rem) 0; }
 .plate--small { grid-column: 5 / -1; }
@@ -444,6 +467,9 @@ button:hover { text-decoration-thickness: 2px; }
 	.case-facts,
 	.case-body > p,
 	.case-note,
+	.case-step,
+	.tool-list,
+	.project-page[data-layout="outils"] .case-note,
 	.plate,
 	.plate--small { grid-column: 1 / -1; }
 	.parcours > h2 { margin-bottom: 1.5rem; }
@@ -452,6 +478,10 @@ button:hover { text-decoration-thickness: 2px; }
 	.savoirs div { grid-template-columns: 1fr; padding: 0.45rem 0; }
 	.entry { grid-template-columns: 6rem minmax(0, 1fr); }
 
+}
+
+@media (max-width: 860px) {
+	.tool { grid-template-columns: 1fr; row-gap: 0.25rem; padding: 0.8rem 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

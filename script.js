@@ -81,31 +81,40 @@ const projectDetails = {
 			linkLabel: "View prototype on Figma"
 		}
 	},
-	"04": {
-		title: "Overflowing Palette",
-		tags: "Jeu / IA / puzzle",
-		description: "Un jeu de réflexion basé sur la couleur et la stratégie, où il faut remplir la grille avec la couleur cible.",
-		role: "Concept · développement assisté par IA",
-		focus: "Couleur · stratégie · IA",
+	"08": {
+		title: "Boîte à outils",
+		layout: "outils",
+		tags: "Outils / navigateur / vie privée",
+		description: "Des outils pour les images, les PDF et les couleurs, qui tournent dans votre navigateur. Aucun fichier envoyé, aucun compte, rien à payer.",
+		role: "Besoin · conception · interface",
+		focus: "Vie privée · indépendance · gratuité",
 		year: "2026",
-		ai: "Le concept, les règles et l’interface sont de moi ; le code a été écrit avec l’aide d’une IA.",
-		link: "assets/05/index.html",
-		linkLabel: "Jouer à Overflowing Palette en plein écran",
+		ai: "Codés avec Claude Code, un agent d’IA, à partir de mes besoins et de mes retours.",
+		link: "workplace/",
+		linkLabel: "Ouvrir la boîte à outils",
+		repoLink: "https://github.com/Clem232/Clem232.github.io/tree/main/workplace",
 		content: [
-			{ type: "p", fr: "Overflowing Palette est un jeu très simple dans son concept, dont l'objectif principal était d'explorer le développement assisté par IA. Il s'agit d'un jeu de réflexion basé sur la couleur et la stratégie, qui se joue directement dans le navigateur.", en: "Overflowing Palette is a very simple game in concept, whose main goal was to explore AI-assisted development. It is a color-based strategy puzzle played directly in the browser." },
-			{ type: "p", fr: "L'objectif est clair : remplir toute la grille avec la couleur cible affichée dans l'encart « Objectif ». Chaque coup change l'équilibre des couleurs sur la grille, et le joueur doit anticiper ses choix pour y arriver avec le moins de coups possible.", en: "The goal is clear: fill the entire grid with the target color shown in the Objective panel. Each move changes the balance of colors on the grid, and players must plan ahead to succeed in as few moves as possible." },
-			{ type: "embed", src: "assets/05/index.html", label: "Overflowing Palette — jouer directement", labelEn: "Overflowing Palette — play directly", note: "Astuce : le bouton « ? » dans le jeu ouvre le tutoriel. — ", noteEn: "Tip: the “?” button in the game opens the tutorial. — ", linkText: "ouvrir en plein écran", linkTextEn: "open full screen" },
-			{ type: "p", fr: "L'idée, le concept et la direction créative viennent entièrement de moi : les règles, l'ambiance colorée et l'interface. Je voulais un jeu lisible et accessible, où la couleur est à la fois le décor et le cœur du gameplay.", en: "The idea, the concept and the creative direction are entirely mine: the rules, the colorful mood and the interface. I wanted a readable, accessible game where color is both the setting and the core of the gameplay." },
-			{ type: "p", fr: "J'ai ensuite utilisé l'intelligence artificielle comme outil pour m'aider à développer et structurer le code. Cette démarche m'a permis de passer rapidement de l'idée à un jeu jouable, tout en apprenant à guider l'IA, à vérifier ce qu'elle produit et à garder la main sur les choix de conception.", en: "I then used artificial intelligence as a tool to help me develop and structure the code. This approach let me go quickly from an idea to a playable game, while learning to guide the AI, check what it produces and keep control over design decisions." }
+			{ type: "p", fr: "Compresser un PDF, enlever le fond d’une photo, convertir une image : pour ces petites tâches, on passe souvent par des sites comme iLovePDF. Vos fichiers partent alors sur leurs serveurs, et vous ne savez pas vraiment ce qu’ils en font. Il faut souvent aussi créer un compte, ou payer au-delà de quelques essais.", en: "Compressing a PDF, removing a photo’s background, converting an image: for these small tasks, we often go through sites like iLovePDF. Your files then go to their servers, and you don’t really know what happens to them. Often you also have to create an account, or pay after a few tries." },
+			{ type: "p", fr: "J’ai fait ces outils pour ne plus en avoir besoin. Ils sont écrits en simple code web, HTML, CSS et JavaScript : tout se calcule dans votre navigateur, rien ne quitte votre ordinateur.", en: "I made these tools so I would no longer need them. They are written in plain web code, HTML, CSS and JavaScript: everything is computed in your browser, nothing leaves your computer." },
+			{ type: "tools", items: [
+				{ name: "Retouche & détourage", nameEn: "Photo editing & cutout", href: "workplace/outils/atelier.html", fr: "Enlever le fond d’une photo par IA, retoucher, recadrer, faire un collage.", en: "Remove a photo’s background with AI, retouch, crop, make a collage.", instead: "remove.bg", insteadEn: "remove.bg" },
+				{ name: "Compresser", nameEn: "Compress", href: "workplace/outils/fichiers.html#compresser", fr: "Alléger une image, un PDF ou un MP3.", en: "Make an image, a PDF or an MP3 lighter.", instead: "iLovePDF, TinyPNG", insteadEn: "iLovePDF, TinyPNG" },
+				{ name: "Convertir", nameEn: "Convert", href: "workplace/outils/fichiers.html#convertir", fr: "Changer le format ou la taille d’une image.", en: "Change an image’s format or size.", instead: "Convertio, CloudConvert", insteadEn: "Convertio, CloudConvert" },
+				{ name: "PDF", nameEn: "PDF", href: "workplace/outils/fichiers.html#pdf", fr: "Fusionner, séparer, extraire ou pivoter des pages.", en: "Merge, split, extract or rotate pages.", instead: "iLovePDF, Smallpdf", insteadEn: "iLovePDF, Smallpdf" },
+				{ name: "Nuancier", nameEn: "Color picker", href: "workplace/nuancier/", fr: "Lire les couleurs d’une image, les convertir, composer des palettes.", en: "Read the colors of an image, convert them, build palettes.", instead: "Coolors, Adobe Color", insteadEn: "Coolors, Adobe Color" },
+				{ name: "Codes QR", nameEn: "QR codes", href: "workplace/codes-qr/", fr: "Créer un code pour un lien, un Wi-Fi ou un contact, sans date d’expiration.", en: "Create a code for a link, a Wi-Fi network or a contact, with no expiry date.", instead: "générateurs de QR codes en ligne", insteadEn: "online QR code generators" }
+			] },
+			{ type: "img", src: "assets/img/outils-detourage.jpg", alt: "L’outil de retouche : une photo de mode dont le fond a été retiré par l’IA, sur un damier de transparence", altEn: "The editing tool: a fashion photo whose background was removed by the AI, on a transparency checkerboard", caption: "Le détourage par IA, calculé sur votre ordinateur", captionEn: "AI cutout, computed on your computer" },
+			{ type: "note", title: "Ne plus dépendre", titleEn: "Depending on no one", fr: "Vous n’avez pas besoin d’une grande entreprise pour ces tâches. Vous pouvez coder ces outils vous-même, ou trouver en ligne des centaines d’outils libres qui font la même chose, sans rien payer. Moins nous dépendons de quelques grandes plateformes, plus nous gardons la main sur nos fichiers et nos choix.", en: "You don’t need a big company for these tasks. You can code these tools yourself, or find hundreds of free and open tools online that do the same thing, without paying anything. The less we depend on a few big platforms, the more control we keep over our files and our choices." },
 		],
 		en: {
-			title: "Overflowing Palette",
-			tags: "Game / AI / puzzle",
-			description: "A color-based strategy puzzle where the goal is to fill the grid with the target color.",
-			role: "Concept · AI-assisted development",
-			focus: "Color · strategy · AI",
-			ai: "The concept, rules and interface are mine; the code was written with the help of an AI.",
-			linkLabel: "Play Overflowing Palette full screen"
+			title: "Toolbox",
+			tags: "Tools / browser / privacy",
+			description: "Tools for images, PDFs and colors that run in your browser. No file uploaded, no account, nothing to pay.",
+			role: "Need · design · interface",
+			focus: "Privacy · independence · free of charge",
+			ai: "Coded with Claude Code, an AI agent, from my needs and feedback.",
+			linkLabel: "Open the toolbox"
 		}
 	},
 	"05": {
@@ -177,34 +186,36 @@ const projectDetails = {
 	"07": {
 		title: "Ellike",
 		tags: "Jeu / WebGL / IA",
-		description: "Une aventure sous-marine en 2D, à l’aquarelle : une petite créature descend vers un phare englouti. Le premier chapitre se joue dans le navigateur.",
+		description: "Une aventure sous-marine en 2D : une petite créature descend vers un phare englouti. Né d’un mini-jeu de cours sur Unity, son premier chapitre se joue aujourd’hui dans le navigateur.",
 		role: "Concept · moodboard · interface · game design",
-		focus: "Aquarelle · combat · mise en scène",
+		focus: "Évolution · ambiance · combat",
 		year: "2026",
-		ai: "Images trouvées sur Internet. Le code et l’assemblage des images ont été faits en grande partie avec Claude Code, un agent d’IA, à partir de mes briefs. L’interface est de moi, pas de l’IA.",
+		ai: "Le code a été écrit en grande partie par Claude Code, un agent d’IA, à partir de mes briefs. Les images viennent d’Internet ; l’interface est de moi.",
 		link: "https://clem232.github.io/ellike/",
 		linkLabel: "Jouer au premier chapitre, sur ordinateur",
 		repoLink: "https://github.com/Clem232/ellike",
 		content: [
-			{ type: "p", fr: "Ellike est mon projet de jeu le plus récent. J’en ai écrit le brief : une aventure sous-marine en 2D, contemplative mais avec de vrais combats, sans aucun son, en français et en anglais, qui s’ouvre directement dans le navigateur, au clavier, à la souris ou à la manette.", en: "Ellike is my most recent game project. I wrote its brief: a 2D underwater adventure, contemplative but with real combat, with no sound at all, in French and English, that opens directly in the browser and plays with keyboard, mouse or gamepad." },
-			{ type: "img", src: "assets/img/ellike-titre.jpg", alt: "Écran titre d’Ellike : le titre peint à l’aquarelle à côté d’un phare sous l’eau", altEn: "Ellike title screen: the watercolor title next to an underwater lighthouse", caption: "Écran titre", captionEn: "Title screen" },
-			{ type: "p", fr: "Je n’ai pas créé les images du jeu moi-même. Je les ai trouvées sur Internet, sur Pinterest et dans des bibliothèques d’assets 2D pour le jeu vidéo, puis j’en ai fait un moodboard pour fixer l’ambiance du jeu. Les décors et les créatures sont composés à partir de ces images.", en: "I did not create the game’s images myself. I found them online, on Pinterest and in 2D game asset libraries, then put them together in a moodboard to set the mood of the game. The scenery and creatures are composed from these images." },
-			{ type: "p", fr: "Pour la plus grande partie du reste, j’ai utilisé l’IA. Claude Code, un agent d’IA qui écrit et lance du code sur mon ordinateur, a écrit à partir de mes briefs le moteur WebGL 2, les scripts qui découpent et assemblent les images, et l’essentiel du code du jeu. Je me suis occupé du concept, du game design et de l’interface : l’interface du jeu a été faite par moi, pas par l’IA.", en: "For most of the rest, I used AI. Claude Code, an AI agent that writes and runs code on my computer, wrote from my briefs the WebGL 2 engine, the scripts that cut and assemble the images, and most of the game code. I took care of the concept, the game design and the interface: the game’s interface was made by me, not by the AI." },
-			{ type: "note", title: "Une précaution", titleEn: "A word of caution", fr: "L’IA ne remplacera jamais le métier des vrais artistes et des développeurs de jeux. Pour moi, c’est un moyen de mettre en images le jeu que j’avais en tête et de le rendre aussi réel que possible. Mon objectif est de travailler avec de vrais professionnels, qui pourront m’aider sur ce projet ou que je pourrai accompagner sur les leurs.", en: "AI will never replace the craft of real artists and game developers. For me, it is a way to put the game I had in mind into images and make it as real as possible. My goal is to work with real professionals, who could help me on this project or whom I could support on theirs." },
+			{ type: "h", fr: "Les débuts", en: "The beginning" },
+			{ type: "p", fr: "Ellike est d’abord ellik, un mini-jeu de cours sur Unity conçu en deux heures. Le principe est simple : une bulle doit manger tous les poissons pour faire apparaître le portail et passer au niveau suivant. Je l’ai repris sur mon temps libre : j’ai redessiné les personnages sur Figma et choisi des aplats orange et bleus pour un rendu plus clair.", en: "Ellike started as ellik, a Unity mini-game made in two hours for a class. The idea is simple: a bubble has to eat every fish to open the portal and reach the next level. I picked it up again in my free time: I redrew the characters in Figma and chose flat orange and blue colors for a clearer look." },
+			{ type: "img", src: "assets/img/ellik-unity.jpg", alt: "Quatre écrans d’ellik sur Unity : le prototype sur fond violet, puis un niveau, le menu et l’écran de chargement en aplats orange et bleus", altEn: "Four screens of ellik in Unity: the prototype on a purple background, then a level, the menu and the loading screen in flat orange and blue", caption: "ellik sur Unity : le prototype, puis la version refaite avec mes visuels", captionEn: "ellik in Unity: the prototype, then the version redone with my visuals" },
+			{ type: "h", fr: "L’inspiration", en: "The inspiration" },
+			{ type: "p", fr: "Je voulais aller plus loin qu’un mini-jeu : un vrai monde sous-marin à explorer, avec l’atmosphère et les combats d’un jeu comme Hollow Knight, des boss, et une histoire qu’on découvre par morceaux.", en: "I wanted to go further than a mini-game: a real underwater world to explore, with the atmosphere and combat of a game like Hollow Knight, bosses, and a story you uncover piece by piece." },
+			{ type: "p", fr: "Pour l’univers, j’ai réuni dans un moodboard des images trouvées sur Pinterest et dans des bibliothèques d’assets 2D : aquarelles marines, forêts d’algues, poissons. Je n’ai pas créé ces images moi-même ; les décors et les créatures du jeu sont composés à partir d’elles.", en: "For the world, I gathered images found on Pinterest and in 2D asset libraries into a moodboard: marine watercolors, kelp forests, fish. I did not create these images myself; the game’s scenery and creatures are composed from them." },
+			{ type: "h", fr: "Le jeu aujourd’hui", en: "The game today" },
+			{ type: "img", src: "assets/img/ellike-titre.jpg", alt: "Écran titre d’Ellike : le titre à l’aquarelle à côté d’un phare sous l’eau", altEn: "Ellike title screen: the watercolor title next to an underwater lighthouse", caption: "Écran titre", captionEn: "Title screen" },
+			{ type: "p", fr: "Pour passer de cette idée à un jeu jouable, j’ai travaillé avec Claude Code, un agent d’IA qui a écrit l’essentiel du code à partir de mes briefs. L’interface du jeu, elle, a été faite par moi, pas par l’IA. Je testais chaque version en jouant et je disais ce qui n’allait pas : le premier héros ne me plaisait pas, alors le combat a été repris jusqu’à devenir satisfaisant.", en: "To turn this idea into a playable game, I worked with Claude Code, an AI agent that wrote most of the code from my briefs. The game’s interface, however, was made by me, not by the AI. I tested every version by playing it and said what wasn’t working: I didn’t like the first hero, so the combat was reworked until it felt satisfying." },
 			{ type: "img", src: "assets/img/ellike-foret.jpg", alt: "Ellike nage dans une forêt d’algues vertes, au milieu d’un banc de poissons", altEn: "Ellike swims through a green kelp forest, among a school of fish", caption: "La forêt d’algues", captionEn: "The kelp forest" },
-			{ type: "p", fr: "Le travail se fait par allers-retours. Après les premiers essais, j’ai écrit : « je n’aime pas du tout le personnage, ses attaques ne sont pas pratiques ni satisfaisantes, le combat doit être meilleur ». Le héros et le combat ont été repris : trois coups enchaînés, un élan qui ralentit le temps, un anneau à lancer, et une jauge qui permet de s’embraser.", en: "The work happens in back-and-forths. After the first tests, I wrote: “I don’t like the character at all, the attacks aren’t practical or satisfying, the combat has to be better”. The hero and the combat were reworked: three chained strikes, a dash that slows time, a ring to throw, and a gauge that lets the hero catch fire." },
-			{ type: "img", src: "assets/img/ellike-epave.jpg", alt: "L’épave de La Constance, plateformes de bois sur fond violet", altEn: "The wreck of La Constance, wooden platforms on a purple background", caption: "L’épave", captionEn: "The wreck" },
-			{ type: "p", fr: "Pour le premier boss, la Loupiote, j’ai demandé une créature entre l’abysse et le divin, inspirée du poisson-pêcheur. Une première version très détaillée ne me plaisait pas : l’IA l’a refaite plus simple et plus lisible, avec un casque d’os, un œil-lentille de phare et des ouïes qui brillent comme des fenêtres. Chaque lavis est posé par un script avec les empreintes de vrais pinceaux aquarelle.", en: "For the first boss, the Loupiote, I asked for a creature between the abyss and the divine, inspired by the anglerfish. A first, very detailed version did not convince me: the AI remade it simpler and more readable, with a bone helmet, a lighthouse-lens eye and gills that glow like windows. Every wash is laid by a script using the prints of real watercolor brushes." },
+			{ type: "p", fr: "Le premier chapitre se joue dans le navigateur, sur ordinateur, jusqu’au premier boss : la Loupiote.", en: "The first chapter plays in the browser, on desktop, up to the first boss: the Loupiote." },
 			{ type: "img", src: "assets/img/ellike-loupiote.jpg", alt: "La Loupiote, poisson-pêcheur au casque d’os, face à Ellike dans l’obscurité", altEn: "The Loupiote, a bone-helmeted anglerfish, facing Ellike in the dark", caption: "La Loupiote, premier boss", captionEn: "The Loupiote, first boss" },
-			{ type: "p", fr: "Je teste chaque version en jouant, je signale les bugs (« quand j’attaque vers la droite, le personnage part à gauche ») et je refuse ce qui ne fonctionne pas (« je préfère le survol d’avant, plus naturel »). Le premier chapitre est en ligne. Le deuxième chapitre et la forge d’armes avancent à part, pour garder une démo propre.", en: "I test every version by playing it, report bugs (“when I attack to the right, the character goes left”) and turn down what doesn’t work (“I prefer the previous hover, it felt more natural”). The first chapter is online. The second chapter and the weapon forge are progressing separately, to keep a clean demo." }
+			{ type: "note", title: "Une précaution", titleEn: "A word of caution", fr: "L’IA ne remplacera jamais le métier des vrais artistes et des développeurs de jeux. Pour moi, c’est un moyen de mettre en images le jeu que j’avais en tête et de le rendre aussi réel que possible. Mon objectif est de travailler avec de vrais professionnels, qui pourront m’aider sur ce projet ou que je pourrai accompagner sur les leurs.", en: "AI will never replace the craft of real artists and game developers. For me, it is a way to put the game I had in mind into images and make it as real as possible. My goal is to work with real professionals, who could help me on this project or whom I could support on theirs." },
 		],
 		en: {
 			title: "Ellike",
 			tags: "Game / WebGL / AI",
-			description: "A 2D watercolor underwater adventure: a small creature dives toward a sunken lighthouse. The first chapter plays in the browser.",
+			description: "A 2D underwater adventure: a small creature dives toward a sunken lighthouse. Born from a Unity class mini-game, its first chapter now plays in the browser.",
 			role: "Concept · moodboard · interface · game design",
-			focus: "Watercolor · combat · staging",
-			ai: "Images found online. The code and the assembly of the images were largely made with Claude Code, an AI agent, from my briefs. The interface is mine, not the AI’s.",
+			focus: "Evolution · atmosphere · combat",
+			ai: "Most of the code was written by Claude Code, an AI agent, from my briefs. The images come from the internet; the interface is mine.",
 			linkLabel: "Play the first chapter, on desktop"
 		}
 	}
@@ -225,7 +236,7 @@ const deckSlides = [
 
 const detailPage = document.querySelector(".project-page");
 // Ordre de présentation, le même que sur l'accueil.
-const projectKeys = ["07", "06", "05", "02", "04", "03", "01"];
+const projectKeys = ["07", "06", "05", "02", "08", "03", "01"];
 const requestedProject = new URLSearchParams(window.location.search).get("project");
 const selectedKey = detailPage ? (projectDetails[requestedProject] ? requestedProject : projectKeys[0]) : null;
 const selectedProject = selectedKey ? projectDetails[selectedKey] : null;
@@ -281,6 +292,8 @@ function setTheme(dark, announce = true) {
 function renderBlock(block) {
 	const english = currentLanguage === "en";
 	if (block.type === "p") return `<p>${english ? block.en : block.fr}</p>`;
+	if (block.type === "h") return `<h2 class="case-step">${english ? block.en : block.fr}</h2>`;
+	if (block.type === "tools") return `<div class="tool-list">${block.items.map((item) => `<a class="tool" href="${item.href}" target="_blank" rel="noopener noreferrer"><strong>${english ? item.nameEn : item.name}</strong><span>${english ? item.en : item.fr}</span><em>${english ? "Instead of" : "À la place de"} ${english ? item.insteadEn : item.instead}</em></a>`).join("")}</div>`;
 	if (block.type === "note") return `<aside class="case-note"><h2>${english ? block.titleEn : block.title}</h2><p>${english ? block.en : block.fr}</p></aside>`;
 	if (block.type === "img") {
 		const alt = english ? block.altEn : block.alt;
@@ -318,6 +331,7 @@ function renderProject() {
 		: `Projet ${position + 1} sur ${projectKeys.length}`;
 	detailPage.querySelector("[data-detail-back]").href = `index.html?projet=${selectedKey}`;
 	detailPage.querySelector("[data-detail-title]").textContent = project.title;
+	detailPage.dataset.layout = selectedProject.layout || "";
 	detailPage.querySelector("[data-detail-role]").textContent = inWords(project.role);
 	detailPage.querySelector("[data-detail-focus]").textContent = inWords(project.focus);
 	detailPage.querySelector("[data-detail-year]").textContent = selectedProject.year;
