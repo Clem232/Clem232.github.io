@@ -177,32 +177,34 @@ const projectDetails = {
 	"07": {
 		title: "Ellike",
 		tags: "Jeu / WebGL / IA",
-		description: "Une aventure sous-marine en 2D, peinte à l’aquarelle : une petite créature descend vers un phare englouti. Le premier chapitre se joue dans le navigateur.",
-		role: "Concept · direction artistique · game design",
+		description: "Une aventure sous-marine en 2D, à l’aquarelle : une petite créature descend vers un phare englouti. Le premier chapitre se joue dans le navigateur.",
+		role: "Concept · moodboard · interface · game design",
 		focus: "Aquarelle · combat · mise en scène",
 		year: "2026",
-		ai: "Le code et les scripts d’images ont été écrits par Claude Code, un agent d’IA, à partir de mes briefs et de mes retours.",
+		ai: "Images trouvées sur Internet. Le code et l’assemblage des images ont été faits en grande partie avec Claude Code, un agent d’IA, à partir de mes briefs. L’interface est de moi, pas de l’IA.",
 		link: "https://clem232.github.io/ellike/",
 		linkLabel: "Jouer au premier chapitre, sur ordinateur",
 		repoLink: "https://github.com/Clem232/ellike",
 		content: [
 			{ type: "p", fr: "Ellike est mon projet de jeu le plus récent. J’en ai écrit le brief : une aventure sous-marine en 2D, contemplative mais avec de vrais combats, sans aucun son, en français et en anglais, qui s’ouvre directement dans le navigateur, au clavier, à la souris ou à la manette.", en: "Ellike is my most recent game project. I wrote its brief: a 2D underwater adventure, contemplative but with real combat, with no sound at all, in French and English, that opens directly in the browser and plays with keyboard, mouse or gamepad." },
 			{ type: "img", src: "assets/img/ellike-titre.jpg", alt: "Écran titre d’Ellike : le titre peint à l’aquarelle à côté d’un phare sous l’eau", altEn: "Ellike title screen: the watercolor title next to an underwater lighthouse", caption: "Écran titre", captionEn: "Title screen" },
-			{ type: "p", fr: "Je l’ai développé avec Claude Code, un agent d’IA qui écrit et lance du code sur mon ordinateur. Je m’occupe du concept, de la direction artistique, des choix de game design et des images sources (aquarelles, pinceaux, textures) que j’ai rassemblées. Les décors et les créatures sont composés à partir de ces sources, pas dessinés à la main par moi. Claude a écrit le moteur WebGL 2, les scripts Python qui découpent et peignent les images, et la plus grande partie du code du jeu.", en: "I developed it with Claude Code, an AI agent that writes and runs code on my computer. I handle the concept, the art direction, the game design decisions and the source images (watercolors, brushes, textures) that I gathered. The scenery and creatures are composed from these sources, not hand-drawn by me. Claude wrote the WebGL 2 engine, the Python scripts that cut and paint the images, and most of the game code." },
+			{ type: "p", fr: "Je n’ai pas créé les images du jeu moi-même. Je les ai trouvées sur Internet, sur Pinterest et dans des bibliothèques d’assets 2D pour le jeu vidéo, puis j’en ai fait un moodboard pour fixer l’ambiance du jeu. Les décors et les créatures sont composés à partir de ces images.", en: "I did not create the game’s images myself. I found them online, on Pinterest and in 2D game asset libraries, then put them together in a moodboard to set the mood of the game. The scenery and creatures are composed from these images." },
+			{ type: "p", fr: "Pour la plus grande partie du reste, j’ai utilisé l’IA. Claude Code, un agent d’IA qui écrit et lance du code sur mon ordinateur, a écrit à partir de mes briefs le moteur WebGL 2, les scripts qui découpent et assemblent les images, et l’essentiel du code du jeu. Je me suis occupé du concept, du game design et de l’interface : l’interface du jeu a été faite par moi, pas par l’IA.", en: "For most of the rest, I used AI. Claude Code, an AI agent that writes and runs code on my computer, wrote from my briefs the WebGL 2 engine, the scripts that cut and assemble the images, and most of the game code. I took care of the concept, the game design and the interface: the game’s interface was made by me, not by the AI." },
+			{ type: "note", title: "Une précaution", titleEn: "A word of caution", fr: "L’IA ne remplacera jamais le métier des vrais artistes et des développeurs de jeux. Pour moi, c’est un moyen de mettre en images le jeu que j’avais en tête et de le rendre aussi réel que possible. Mon objectif est de travailler avec de vrais professionnels, qui pourront m’aider sur ce projet ou que je pourrai accompagner sur les leurs.", en: "AI will never replace the craft of real artists and game developers. For me, it is a way to put the game I had in mind into images and make it as real as possible. My goal is to work with real professionals, who could help me on this project or whom I could support on theirs." },
 			{ type: "img", src: "assets/img/ellike-foret.jpg", alt: "Ellike nage dans une forêt d’algues vertes, au milieu d’un banc de poissons", altEn: "Ellike swims through a green kelp forest, among a school of fish", caption: "La forêt d’algues", captionEn: "The kelp forest" },
 			{ type: "p", fr: "Le travail se fait par allers-retours. Après les premiers essais, j’ai écrit : « je n’aime pas du tout le personnage, ses attaques ne sont pas pratiques ni satisfaisantes, le combat doit être meilleur ». Le héros et le combat ont été repris : trois coups enchaînés, un élan qui ralentit le temps, un anneau à lancer, et une jauge qui permet de s’embraser.", en: "The work happens in back-and-forths. After the first tests, I wrote: “I don’t like the character at all, the attacks aren’t practical or satisfying, the combat has to be better”. The hero and the combat were reworked: three chained strikes, a dash that slows time, a ring to throw, and a gauge that lets the hero catch fire." },
 			{ type: "img", src: "assets/img/ellike-epave.jpg", alt: "L’épave de La Constance, plateformes de bois sur fond violet", altEn: "The wreck of La Constance, wooden platforms on a purple background", caption: "L’épave", captionEn: "The wreck" },
-			{ type: "p", fr: "Pour le premier boss, la Loupiote, j’ai demandé une créature entre l’abysse et le divin, inspirée du poisson-pêcheur. Une première version très détaillée ne me plaisait pas : elle a été redessinée plus simple et plus lisible, avec un casque d’os, un œil-lentille de phare et des ouïes qui brillent comme des fenêtres. Chaque lavis est posé par un script avec les empreintes de vrais pinceaux aquarelle.", en: "For the first boss, the Loupiote, I asked for a creature between the abyss and the divine, inspired by the anglerfish. A first, very detailed version did not convince me: it was redrawn simpler and more readable, with a bone helmet, a lighthouse-lens eye and gills that glow like windows. Every wash is laid by a script using the prints of real watercolor brushes." },
+			{ type: "p", fr: "Pour le premier boss, la Loupiote, j’ai demandé une créature entre l’abysse et le divin, inspirée du poisson-pêcheur. Une première version très détaillée ne me plaisait pas : l’IA l’a refaite plus simple et plus lisible, avec un casque d’os, un œil-lentille de phare et des ouïes qui brillent comme des fenêtres. Chaque lavis est posé par un script avec les empreintes de vrais pinceaux aquarelle.", en: "For the first boss, the Loupiote, I asked for a creature between the abyss and the divine, inspired by the anglerfish. A first, very detailed version did not convince me: the AI remade it simpler and more readable, with a bone helmet, a lighthouse-lens eye and gills that glow like windows. Every wash is laid by a script using the prints of real watercolor brushes." },
 			{ type: "img", src: "assets/img/ellike-loupiote.jpg", alt: "La Loupiote, poisson-pêcheur au casque d’os, face à Ellike dans l’obscurité", altEn: "The Loupiote, a bone-helmeted anglerfish, facing Ellike in the dark", caption: "La Loupiote, premier boss", captionEn: "The Loupiote, first boss" },
 			{ type: "p", fr: "Je teste chaque version en jouant, je signale les bugs (« quand j’attaque vers la droite, le personnage part à gauche ») et je refuse ce qui ne fonctionne pas (« je préfère le survol d’avant, plus naturel »). Le premier chapitre est en ligne. Le deuxième chapitre et la forge d’armes avancent à part, pour garder une démo propre.", en: "I test every version by playing it, report bugs (“when I attack to the right, the character goes left”) and turn down what doesn’t work (“I prefer the previous hover, it felt more natural”). The first chapter is online. The second chapter and the weapon forge are progressing separately, to keep a clean demo." }
 		],
 		en: {
 			title: "Ellike",
 			tags: "Game / WebGL / AI",
-			description: "A 2D underwater adventure painted in watercolor: a small creature dives toward a sunken lighthouse. The first chapter plays in the browser.",
-			role: "Concept · art direction · game design",
+			description: "A 2D watercolor underwater adventure: a small creature dives toward a sunken lighthouse. The first chapter plays in the browser.",
+			role: "Concept · moodboard · interface · game design",
 			focus: "Watercolor · combat · staging",
-			ai: "The code and image scripts were written by Claude Code, an AI agent, from my briefs and feedback.",
+			ai: "Images found online. The code and the assembly of the images were largely made with Claude Code, an AI agent, from my briefs. The interface is mine, not the AI’s.",
 			linkLabel: "Play the first chapter, on desktop"
 		}
 	}
@@ -279,6 +281,7 @@ function setTheme(dark, announce = true) {
 function renderBlock(block) {
 	const english = currentLanguage === "en";
 	if (block.type === "p") return `<p>${english ? block.en : block.fr}</p>`;
+	if (block.type === "note") return `<aside class="case-note"><h2>${english ? block.titleEn : block.title}</h2><p>${english ? block.en : block.fr}</p></aside>`;
 	if (block.type === "img") {
 		const alt = english ? block.altEn : block.alt;
 		const caption = english ? block.captionEn : block.caption;
@@ -323,13 +326,7 @@ function renderProject() {
 	if (aiFact) {
 		aiFact.hidden = !project.ai;
 		const aiText = aiFact.querySelector("[data-detail-ai]");
-		aiText.textContent = project.ai ? `${project.ai} ` : "";
-		if (project.ai) {
-			const more = document.createElement("a");
-			more.href = "ia.html";
-			more.textContent = english ? "How we work together" : "Comment nous travaillons";
-			aiText.append(more);
-		}
+		aiText.textContent = project.ai || "";
 	}
 
 	const body = detailPage.querySelector("[data-detail-content]");
@@ -410,11 +407,6 @@ function setLanguage(language, announce = true) {
 		if (description) description.content = french
 			? "Présentation du portfolio de Klement Rrotaj en diaporama."
 			: "Klement Rrotaj's portfolio presentation in slideshow format.";
-	} else if (document.body.classList.contains("ia-page")) {
-		document.title = french ? "Avec l’IA, Klement Rrotaj" : "With AI, Klement Rrotaj";
-		if (description) description.content = french
-			? "Comment Klement Rrotaj travaille avec l’IA : le partage des rôles avec Claude Code, et des échanges réels."
-			: "How Klement Rrotaj works with AI: who does what with Claude Code, and real exchanges.";
 	} else {
 		document.title = "Klement Rrotaj, portfolio";
 		if (description) description.content = french
@@ -534,7 +526,7 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
 			lay.unobserve(record.target);
 		});
 	}, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-	const watch = (quiet) => document.querySelectorAll(".case-body > *, .case-links, .case-turn, .parcours-text > *, .parcours > h2, .ia-section, .deck-viewer").forEach((element) => {
+	const watch = (quiet) => document.querySelectorAll(".case-body > *, .case-links, .case-turn, .parcours-text > *, .parcours > h2, .deck-viewer").forEach((element) => {
 		if (element.dataset.lay) return;
 		element.dataset.lay = "1";
 		element.classList.add("will-lay");

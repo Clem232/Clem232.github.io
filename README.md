@@ -11,13 +11,12 @@ Sans WebGL, ou avec les animations réduites, la même page s'affiche en liste.
 
 Le code de ce site a été écrit avec Claude Code (Anthropic), un agent d'IA, sous ma direction :
 je décide du concept, de la direction artistique, des contenus et de ce qui est gardé ; Claude écrit le code et le vérifie.
-La page [Avec l'IA](https://clem232.github.io/ia.html) détaille ce partage, avec des extraits réels de nos échanges.
+Chaque projet fait avec l'IA le précise sur sa page.
 
 ## Fichiers
 
 - `index.html`, `folio.js` : l'accueil et le dépliant 3D (trame calculée dans le shader des feuilles)
 - `project.html`, `script.js` : les pages projet (contenus dans `projectDetails`), la langue, le thème, la taille du texte
-- `ia.html` : comment je travaille avec l'IA
 - `diaporama.html` : une sélection de projets en diaporama
 - `portfolio.css` : une seule encre sur deux papiers, transitions entre pages (`@view-transition`)
 - `assets/05/` : le jeu Overflowing Palette
