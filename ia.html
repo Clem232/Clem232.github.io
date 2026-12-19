@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Comment Klement Rrotaj travaille avec l’IA : le partage des rôles avec Claude Code, et des échanges réels.">
+	<meta name="theme-color" content="#c3c7bf">
+	<title>Avec l’IA, Klement Rrotaj</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+	<script>
+		(function () {
+			var root = document.documentElement;
+			try {
+				if (localStorage.getItem("portfolio-theme") === "dark") root.classList.add("dark-theme");
+				if (localStorage.getItem("portfolio-large-text") === "true") root.classList.add("large-text");
+			} catch (error) {}
+		})();
+	</script>
+	<link rel="stylesheet" href="portfolio.css?v=8">
+	<script src="script.js?v=12" defer></script>
+</head>
+<body class="ia-page">
+	<header class="page-head">
+		<a href="index.html" data-fr="Retour aux projets" data-en="Back to projects">Retour aux projets</a>
+		<div class="reading-tools">
+			<button id="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button>
+			<button id="font-size-toggle" type="button" aria-label="Augmenter la taille du texte" aria-pressed="false">A+</button>
+			<button id="theme-toggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false">Sombre</button>
+		</div>
+	</header>
+
+	<main class="ia" id="main-content">
+		<header class="ia-head">
+			<h1 class="ia-title" data-fr="Ce que je fais, ce que fait l’IA" data-en="What I do, what the AI does">Ce que je fais, ce que fait l’IA</h1>
+			<p class="ia-lede" data-fr="Depuis 2026, une partie de mes projets est réalisée avec Claude Code, un agent d’IA d’Anthropic qui lit, écrit et lance du code sur mon ordinateur. Je préfère le dire clairement, et montrer comment nous travaillons ensemble." data-en="Since 2026, some of my projects have been built with Claude Code, an AI agent by Anthropic that reads, writes and runs code on my computer. I would rather say so plainly, and show how we work together.">Depuis 2026, une partie de mes projets est réalisée avec Claude Code, un agent d’IA d’Anthropic qui lit, écrit et lance du code sur mon ordinateur. Je préfère le dire clairement, et montrer comment nous travaillons ensemble.</p>
+		</header>
+
+		<section class="ia-section ia-roles" aria-labelledby="roles-title">
+			<h2 id="roles-title" data-fr="Le partage des rôles" data-en="Who does what">Le partage des rôles</h2>
+			<div class="roles">
+				<div class="role">
+					<h3 data-fr="Moi" data-en="Me">Moi</h3>
+					<ul>
+						<li data-fr="L’idée et le brief de départ" data-en="The idea and the initial brief">L’idée et le brief de départ</li>
+						<li data-fr="La direction artistique : typographie, couleurs, ambiance, ce qui est beau ou non" data-en="The art direction: typography, color, mood, what looks right and what doesn’t">La direction artistique : typographie, couleurs, ambiance, ce qui est beau ou non</li>
+						<li data-fr="Les images sources et les références" data-en="Source images and references">Les images sources et les références</li>
+						<li data-fr="Les tests, à la main : je joue, je clique, je cherche ce qui casse" data-en="Testing by hand: I play, click and look for what breaks">Les tests, à la main : je joue, je clique, je cherche ce qui casse</li>
+						<li data-fr="Les retours, souvent directs" data-en="Feedback, often blunt">Les retours, souvent directs</li>
+						<li data-fr="La décision : ce qu’on garde, ce qu’on refait, ce qui part en ligne" data-en="The decision: what stays, what gets redone, what goes online">La décision : ce qu’on garde, ce qu’on refait, ce qui part en ligne</li>
+					</ul>
+				</div>
+				<div class="role">
+					<h3>Claude Code</h3>
+					<ul>
+						<li data-fr="Le code : JavaScript, WebGL, Python" data-en="The code: JavaScript, WebGL, Python">Le code : JavaScript, WebGL, Python</li>
+						<li data-fr="Les scripts qui préparent et peignent les images" data-en="The scripts that prepare and paint the images">Les scripts qui préparent et peignent les images</li>
+						<li data-fr="Des propositions, quand je lui laisse le choix" data-en="Proposals, when I leave the choice open">Des propositions, quand je lui laisse le choix</li>
+						<li data-fr="Des tests automatiques et des captures d’écran pour vérifier son travail" data-en="Automated tests and screenshots to check its own work">Des tests automatiques et des captures d’écran pour vérifier son travail</li>
+						<li data-fr="Un compte rendu de ce qui reste imparfait" data-en="A report of what is still imperfect">Un compte rendu de ce qui reste imparfait</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="ia-section ia-loop" aria-labelledby="loop-title">
+			<h2 id="loop-title" data-fr="Une boucle courte" data-en="A short loop">Une boucle courte</h2>
+			<ol class="loop">
+				<li><strong data-fr="J’écris" data-en="I write">J’écris</strong> <span data-fr="un brief, en français ou en anglais, parfois très long, parfois une phrase." data-en="a brief, in French or English, sometimes very long, sometimes one sentence.">un brief, en français ou en anglais, parfois très long, parfois une phrase.</span></li>
+				<li><strong data-fr="Claude code" data-en="Claude codes">Claude code</strong> <span data-fr="et vérifie ce qu’il peut vérifier seul." data-en="and checks what it can check on its own.">et vérifie ce qu’il peut vérifier seul.</span></li>
+				<li><strong data-fr="Je teste" data-en="I test">Je teste</strong> <span data-fr="le résultat réel, dans le navigateur ou dans le jeu." data-en="the real result, in the browser or in the game.">le résultat réel, dans le navigateur ou dans le jeu.</span></li>
+				<li><strong data-fr="Je réponds" data-en="I respond">Je réponds</strong> <span data-fr="avec ce qui ne va pas, et pourquoi." data-en="with what is wrong, and why.">avec ce qui ne va pas, et pourquoi.</span></li>
+				<li><strong data-fr="On recommence" data-en="We go again">On recommence</strong> <span data-fr="jusqu’à ce que je décide que c’est juste." data-en="until I decide it is right.">jusqu’à ce que je décide que c’est juste.</span></li>
+			</ol>
+		</section>
+
+		<section class="ia-section ia-echanges" aria-labelledby="echanges-title">
+			<h2 id="echanges-title" data-fr="Des échanges réels" data-en="Real exchanges">Des échanges réels</h2>
+			<p class="ia-note" data-fr="Extraits de mes messages, orthographe corrigée : j’écris vite, en mélangeant le français et l’anglais." data-en="Excerpts from my messages, spelling corrected: I type fast and mix French and English.">Extraits de mes messages, orthographe corrigée : j’écris vite, en mélangeant le français et l’anglais.</p>
+
+			<article class="echange">
+				<p class="echange-meta" data-fr="Ellike, 7 décembre 2026" data-en="Ellike, December 7, 2026">Ellike, 7 décembre 2026</p>
+				<blockquote data-fr="« Je n’aime pas du tout le personnage. Ses attaques ne sont pas pratiques ni satisfaisantes. Le combat doit être meilleur : améliore le design, plus badass, et le combat plus fun. »" data-en="“I don’t like the character at all. The attacks aren’t practical or satisfying. The combat has to be better: improve the design, more badass, and make the fighting more fun.”">« Je n’aime pas du tout le personnage. Ses attaques ne sont pas pratiques ni satisfaisantes. Le combat doit être meilleur : améliore le design, plus badass, et le combat plus fun. »</blockquote>
+				<p class="echange-suite"><em data-fr="Ensuite" data-en="Then">Ensuite</em> <span data-fr="Le héros a été redessiné et tout le combat repris : coups enchaînés, élan qui ralentit le temps, anneau à lancer, contres. J’ai rejoué chaque version." data-en="The hero was redrawn and the whole combat reworked: chained strikes, a dash that slows time, a throwable ring, counters. I replayed every version.">Le héros a été redessiné et tout le combat repris : coups enchaînés, élan qui ralentit le temps, anneau à lancer, contres. J’ai rejoué chaque version.</span></p>
+			</article>
+
+			<article class="echange">
+				<p class="echange-meta" data-fr="Ellike, 8 décembre 2026" data-en="Ellike, December 8, 2026">Ellike, 8 décembre 2026</p>
+				<blockquote data-fr="« Il y a un bug pendant le combat : quand j’attaque vers la droite, le personnage part à gauche tout seul. Ensuite, mets le jeu sur GitHub, je veux le faire tester par un ami. »" data-en="“There’s a bug in combat: when I attack to the right, the character moves left on its own. Then put the game on GitHub, I want a friend to test it.”">« Il y a un bug pendant le combat : quand j’attaque vers la droite, le personnage part à gauche tout seul. Ensuite, mets le jeu sur GitHub, je veux le faire tester par un ami. »</blockquote>
+				<p class="echange-suite"><em data-fr="Ensuite" data-en="Then">Ensuite</em> <span data-fr="Le bug est corrigé et le jeu publié sur GitHub Pages, avec un lien simple à envoyer." data-en="The bug was fixed and the game published on GitHub Pages, with a simple link to share.">Le bug est corrigé et le jeu publié sur GitHub Pages, avec un lien simple à envoyer.</span></p>
+			</article>
+
+			<article class="echange">
+				<p class="echange-meta" data-fr="Ellike, 8 décembre 2026" data-en="Ellike, December 8, 2026">Ellike, 8 décembre 2026</p>
+				<blockquote data-fr="« Pourquoi l’interface n’a plus le même survol qu’avant ? Le nouveau ne va pas. Je préfère l’ancien, plus naturel. »" data-en="“Why doesn’t the interface have the same hover as before? The new one doesn’t work. I prefer the old one, it’s more natural.”">« Pourquoi l’interface n’a plus le même survol qu’avant ? Le nouveau ne va pas. Je préfère l’ancien, plus naturel. »</blockquote>
+				<p class="echange-suite"><em data-fr="Ensuite" data-en="Then">Ensuite</em> <span data-fr="Retour à l’ancien survol. L’IA propose, mais c’est moi qui tranche, y compris pour revenir en arrière." data-en="Back to the old hover. The AI proposes, but I decide, including going back.">Retour à l’ancien survol. L’IA propose, mais c’est moi qui tranche, y compris pour revenir en arrière.</span></p>
+			</article>
+
+			<article class="echange">
+				<p class="echange-meta" data-fr="Ellike, 10 décembre 2026" data-en="Ellike, December 10, 2026">Ellike, 10 décembre 2026</p>
+				<blockquote data-fr="« Je veux une amélioration majeure du premier boss : beaucoup plus impressionnant, toujours inspiré du poisson-pêcheur, entre créature abyssale et créature divine, avec une lampe presque céleste. »" data-en="“I want a major upgrade of the first boss: far more impressive, still inspired by the anglerfish, somewhere between an abyssal and a divine creature, with an almost celestial lamp.”">« Je veux une amélioration majeure du premier boss : beaucoup plus impressionnant, toujours inspiré du poisson-pêcheur, entre créature abyssale et créature divine, avec une lampe presque céleste. »</blockquote>
+				<p class="echange-suite"><em data-fr="Ensuite" data-en="Then">Ensuite</em> <span data-fr="Une première version très détaillée, que j’ai refusée. La seconde, plus simple et plus lisible, est celle du jeu." data-en="A first, very detailed version, which I turned down. The second, simpler and more readable, is the one in the game.">Une première version très détaillée, que j’ai refusée. La seconde, plus simple et plus lisible, est celle du jeu.</span></p>
+			</article>
+
+			<article class="echange">
+				<p class="echange-meta" data-fr="Un outil personnel, 10 décembre 2026" data-en="A personal tool, December 10, 2026">Un outil personnel, 10 décembre 2026</p>
+				<blockquote data-fr="« Dans l’outil de compression, je veux pouvoir compresser des MP3 aussi, au niveau des compresseurs d’aujourd’hui. »" data-en="“In the compression tool, I want to be able to compress MP3s too, up to the standard of today’s compressors.”">« Dans l’outil de compression, je veux pouvoir compresser des MP3 aussi, au niveau des compresseurs d’aujourd’hui. »</blockquote>
+				<p class="echange-suite"><em data-fr="Ensuite" data-en="Then">Ensuite</em> <span data-fr="Un encodeur MP3 qui tourne dans le navigateur, sans envoyer les fichiers nulle part." data-en="An MP3 encoder that runs in the browser, without sending files anywhere.">Un encodeur MP3 qui tourne dans le navigateur, sans envoyer les fichiers nulle part.</span></p>
+			</article>
+
+			<article class="echange">
+				<p class="echange-meta" data-fr="Ce portfolio, 19 décembre 2026" data-en="This portfolio, December 19, 2026">Ce portfolio, 19 décembre 2026</p>
+				<blockquote data-fr="« Publie mon nouveau portfolio sur GitHub et ajoute Ellike. Sois honnête : dis que j’ai utilisé l’IA, comment on a travaillé ensemble, et montre comment on a collaboré. »" data-en="“Publish my new portfolio on GitHub and add Ellike. Be honest: say that I used AI, how we worked together, and show how we collaborated.”">« Publie mon nouveau portfolio sur GitHub et ajoute Ellike. Sois honnête : dis que j’ai utilisé l’IA, comment on a travaillé ensemble, et montre comment on a collaboré. »</blockquote>
+				<p class="echange-suite"><em data-fr="Ensuite" data-en="Then">Ensuite</em> <span data-fr="Cette page, la fiche d’Ellike, et une mention sur chaque projet où l’IA a écrit du code." data-en="This page, the Ellike case study, and a note on every project where the AI wrote code.">Cette page, la fiche d’Ellike, et une mention sur chaque projet où l’IA a écrit du code.</span></p>
+			</article>
+		</section>
+
+		<section class="ia-section ia-ou" aria-labelledby="ou-title">
+			<h2 id="ou-title" data-fr="Où l’IA intervient" data-en="Where the AI comes in">Où l’IA intervient</h2>
+			<dl class="ou">
+				<div>
+					<dt><a href="project.html?project=07">Ellike</a></dt>
+					<dd data-fr="Claude Code a écrit le moteur WebGL, le jeu et les scripts d’images. Le concept, la direction artistique, les images sources, les choix et les tests sont de moi." data-en="Claude Code wrote the WebGL engine, the game and the image scripts. The concept, art direction, source images, decisions and testing are mine.">Claude Code a écrit le moteur WebGL, le jeu et les scripts d’images. Le concept, la direction artistique, les images sources, les choix et les tests sont de moi.</dd>
+				</div>
+				<div>
+					<dt data-fr="Ce portfolio" data-en="This portfolio">Ce portfolio</dt>
+					<dd data-fr="Je voulais une façon inhabituelle de parcourir mes projets, sans l’air d’un site généré par IA : le dépliant en papier est né de nos échanges. Claude Code a écrit le code de la 3D, des pages et de la mise en ligne ; les contenus sont les miens, relus et reformulés avec lui." data-en="I wanted an unusual way to browse my projects, without the look of an AI-generated site: the folded paper sheet came out of our exchanges. Claude Code wrote the code for the 3D, the pages and the publishing; the content is mine, proofread and reworded with it.">Je voulais une façon inhabituelle de parcourir mes projets, sans l’air d’un site généré par IA : le dépliant en papier est né de nos échanges. Claude Code a écrit le code de la 3D, des pages et de la mise en ligne ; les contenus sont les miens, relus et reformulés avec lui.</dd>
+				</div>
+				<div>
+					<dt data-fr="Mes outils personnels" data-en="My personal tools">Mes outils personnels</dt>
+					<dd data-fr="Retouche d’images, compression, PDF, couleurs, codes QR : des outils que j’utilise tous les jours. Je décide des besoins et de l’interface, je les essaie au quotidien ; Claude Code écrit le code." data-en="Image editing, compression, PDF, color, QR codes: tools I use every day. I decide the needs and the interface and try them daily; Claude Code writes the code.">Retouche d’images, compression, PDF, couleurs, codes QR : des outils que j’utilise tous les jours. Je décide des besoins et de l’interface, je les essaie au quotidien ; Claude Code écrit le code.</dd>
+				</div>
+				<div>
+					<dt><a href="project.html?project=04">Overflowing Palette</a></dt>
+					<dd data-fr="Le concept, les règles et l’interface sont de moi ; le code a été écrit avec l’aide d’une IA. C’était mon premier essai de développement assisté." data-en="The concept, rules and interface are mine; the code was written with the help of an AI. It was my first attempt at assisted development.">Le concept, les règles et l’interface sont de moi ; le code a été écrit avec l’aide d’une IA. C’était mon premier essai de développement assisté.</dd>
+				</div>
+				<div>
+					<dt data-fr="Maquettes Figma" data-en="Figma mockups">Maquettes Figma</dt>
+					<dd data-fr="The London Gazette, ComingSoon, WhoAmI? et la campagne Parfum sont mon travail de design, dans Figma (en groupe pour le parfum). L’IA m’a parfois aidé à structurer une présentation ou à relire un texte." data-en="The London Gazette, ComingSoon, WhoAmI? and the perfume campaign are my design work, in Figma (as a group for the perfume). AI has sometimes helped me structure a presentation or proofread a text.">The London Gazette, ComingSoon, WhoAmI? et la campagne Parfum sont mon travail de design, dans Figma (en groupe pour le parfum). L’IA m’a parfois aidé à structurer une présentation ou à relire un texte.</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section class="ia-section ia-lecon" aria-labelledby="lecon-title">
+			<h2 id="lecon-title" data-fr="Ce que j’en retiens" data-en="What I take from it">Ce que j’en retiens</h2>
+			<div class="lecon-text">
+				<p class="lead" data-fr="L’IA écrit vite et beaucoup, mais elle ne sait pas ce qui est juste pour un projet. Mon travail, c’est de le savoir." data-en="AI writes fast and a lot, but it doesn’t know what is right for a project. My job is to know.">L’IA écrit vite et beaucoup, mais elle ne sait pas ce qui est juste pour un projet. Mon travail, c’est de le savoir.</p>
+				<p data-fr="Cela veut dire écrire un brief précis, regarder chaque résultat, dire non quand il le faut et garder la main sur la direction artistique. Je ne relis pas chaque ligne de code : je vérifie ce qu’il fait, en jouant, en testant et en comparant." data-en="That means writing a precise brief, looking at every result, saying no when needed and keeping control of the art direction. I don’t read every line of code: I check what it does, by playing, testing and comparing.">Cela veut dire écrire un brief précis, regarder chaque résultat, dire non quand il le faut et garder la main sur la direction artistique. Je ne relis pas chaque ligne de code : je vérifie ce qu’il fait, en jouant, en testant et en comparant.</p>
+				<p data-fr="Les projets où l’IA a écrit du code le signalent sur leur page." data-en="Projects where the AI wrote code say so on their page.">Les projets où l’IA a écrit du code le signalent sur leur page.</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer" id="contact" aria-labelledby="contact-title">
+		<h2 id="contact-title" data-fr="Une opportunité de stage ? Parlons-en." data-en="An internship opportunity? Let’s talk.">Une opportunité de stage ? Parlons-en.</h2>
+		<a class="contact-mail" href="mailto:krrotaj@gmail.com">krrotaj@gmail.com</a>
+		<div class="contact-actions">
+			<button class="copy-contact" type="button" data-copy-value="krrotaj@gmail.com" data-aria-fr="Copier l’adresse e-mail" data-aria-en="Copy email address"><span class="copy-action" data-fr="Copier l’e-mail" data-en="Copy email">Copier l’e-mail</span> <span class="copy-status" role="status" aria-live="polite"></span></button>
+			<button class="copy-contact" type="button" data-copy-value="0767865132" data-aria-fr="Copier le numéro de téléphone" data-aria-en="Copy phone number"><span class="copy-action" data-fr="Copier le téléphone" data-en="Copy phone">Copier le téléphone</span> <span class="copy-status" role="status" aria-live="polite"></span></button>
+			<a href="https://www.linkedin.com/in/klement-rrotaj/?isSelfProfile=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			<a href="https://github.com/Clem232" target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="assets/CV_MASTER.pdf" target="_blank" rel="noopener noreferrer" data-fr="Mon CV" data-en="My CV">Mon CV</a>
+		</div>
+		<p class="rights" data-fr="© 2026 Klement Rrotaj. Le contenu de ce site et ses visuels sont sa propriété." data-en="© 2026 Klement Rrotaj. The content and visuals of this site are his property.">© 2026 Klement Rrotaj. Le contenu de ce site et ses visuels sont sa propriété.</p>
+	</footer>
+</body>
+</html>

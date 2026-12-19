@@ -1,0 +1,13 @@
+Modèle de détourage : isnet-general-use.onnx
+=============================================
+
+Origine : IS-Net « Highly Accurate Dichotomous Image Segmentation » (DIS),
+Xuebin Qin et al., ECCV 2022 — https://github.com/xuebinqin/DIS
+Licence : Apache License 2.0 (usage commercial autorisé, mention de l'origine conservée).
+
+Fichier ONNX récupéré le 28/11/2026 depuis les publications du projet rembg
+(https://github.com/danielgatis/rembg/releases, v0.0.0, licence MIT).
+SHA-256 : 60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a
+
+Le modèle tourne sur le processeur, hors ligne (onnxruntime) : aucune image ne quitte l'ordinateur.
+Écarté après essai : BiRefNet-lite (MIT), 10 à 20 fois plus lent ici pour une qualité comparable.

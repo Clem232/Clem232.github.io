@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr" data-fond="papier">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuancier — Mes outils</title>
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="barre">
+  <div class="marque">
+    <a class="retour" id="retour" href="../" data-mes-outils title="Revenir à Mes outils">
+      <svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg><span>Mes outils</span>
+    </a>
+    <div class="logo" id="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>Nuancier</h1>
+    <span class="sous-titre">Couleurs, codes et palettes</span>
+  </div>
+  <div class="barre-droite">
+    <span class="raccourcis">
+      <span><kbd>Ctrl V</kbd> coller</span>
+      <span><kbd>Ctrl C</kbd> copier le HEX</span>
+      <span><kbd>Ctrl Z</kbd> annuler</span>
+      <span><kbd>Suppr</kbd> retirer</span>
+    </span>
+    <button class="select" id="sel-fond" type="button" aria-haspopup="menu">
+      <span class="select-label">Fond</span><span class="select-valeur"></span>
+      <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="atelier">
+
+  <!-- 01 · Source -->
+  <section class="panneau source" aria-label="Source">
+    <div class="entete">
+      <span class="num">01</span><h2>Source</h2>
+      <span class="info-source" id="info-source"></span>
+      <div class="entete-actions">
+        <button class="btn" id="btn-pipette" type="button" title="Prendre une couleur n'importe où sur l'écran" hidden>
+          <svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.6 1.6l2.8 2.8-1.7 1.7-2.8-2.8zM8.4 4.4L2.6 10.2l-.6 1.8 1.8-.6 5.8-5.8"/></svg>
+          Pipette écran
+        </button>
+        <button class="btn" id="btn-ouvrir" type="button" title="Ouvrir une image (Ctrl O)">
+          <svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9"/><path d="M1.5 9.5l3.2-3 2.6 2.4 1.7-1.5 3.5 3.1"/><rect x="8.6" y="4.6" width="1.6" height="1.6"/></svg>
+          Ouvrir
+        </button>
+        <button class="btn icone" id="btn-fermer-image" type="button" title="Retirer l'image" aria-label="Retirer l'image" hidden>
+          <svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scene" id="scene">
+      <canvas id="toile"></canvas>
+      <div class="vide" id="vide">
+        <div class="vide-cadre">
+          <p class="vide-titre">Déposez une image</p>
+          <p class="vide-texte">ou collez-la avec <kbd>Ctrl V</kbd>.<br>Survolez-la pour lire chaque pixel, cliquez pour le prendre.</p>
+          <button class="btn principal" id="btn-ouvrir-2" type="button">Choisir un fichier</button>
+        </div>
+      </div>
+      <div class="loupe" id="loupe" hidden>
+        <canvas id="loupe-toile" width="11" height="11"></canvas>
+        <div class="loupe-pied"><span class="loupe-c" id="loupe-c"></span><span id="loupe-hex"></span><span class="loupe-xy" id="loupe-xy"></span></div>
+      </div>
+    </div>
+
+    <div class="extraction">
+      <div class="extraction-barre">
+        <span class="etiquette">Couleurs dominantes</span>
+        <button class="select" id="sel-nombre" type="button" aria-haspopup="menu">
+          <span class="select-label">Nombre</span><span class="select-valeur"></span>
+          <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+        </button>
+        <button class="select" id="sel-ordre" type="button" aria-haspopup="menu">
+          <span class="select-label">Ordre</span><span class="select-valeur"></span>
+          <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+        </button>
+        <button class="btn" id="btn-tout-ajouter" type="button" disabled>Tout ajouter</button>
+      </div>
+      <div class="extraits" id="extraits"></div>
+    </div>
+    <input type="file" id="fichier-image" accept="image/*" hidden>
+  </section>
+
+  <!-- 02 · Couleur -->
+  <section class="panneau inspecteur" aria-label="Couleur">
+    <div class="entete">
+      <span class="num">02</span><h2>Couleur</h2>
+    </div>
+
+    <div class="echantillon" id="echantillon">
+      <span class="ech-tag" id="ech-tag"></span>
+      <input class="ech-nom" id="ech-nom" spellcheck="false" autocomplete="off" maxlength="60" aria-label="Nom de la couleur" title="Nom de la couleur (modifiable)">
+      <button class="ech-hex" id="ech-hex" type="button" title="Copier le HEX"></button>
+    </div>
+
+    <div class="commande">
+      <input class="saisie" id="saisie" spellcheck="false" autocomplete="off"
+             placeholder="#E4572E, rgb, hsl, binaire…"
+             title="Tous les formats sont reconnus. Entrée : ajouter à la palette">
+      <span class="selecteur-zone">
+        <button class="btn" id="btn-selecteur" type="button" title="Sélecteur de couleur du système">Sélecteur</button>
+        <input type="color" id="selecteur" tabindex="-1" aria-hidden="true">
+      </span>
+      <button class="btn principal" id="btn-ajouter" type="button">Ajouter à la palette</button>
+    </div>
+
+    <div class="codes" id="codes"></div>
+    <div class="bits" id="bits" title="Les 24 bits de la couleur : 8 par canal (rouge, vert, bleu)"></div>
+
+    <div class="analyse">
+      <div class="bloc">
+        <div class="bloc-tete"><span class="etiquette">Contraste WCAG</span></div>
+        <div class="contraste-tuiles" id="contraste"></div>
+      </div>
+      <div class="bloc">
+        <div class="bloc-tete">
+          <button class="select large" id="sel-harmonie" type="button" aria-haspopup="menu">
+            <span class="select-label">Harmonie</span><span class="select-valeur"></span>
+            <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+        </div>
+        <div class="harmonie-liste" id="harmonie"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Palette -->
+  <section class="panneau palette" aria-label="Palette">
+    <div class="entete">
+      <span class="num">03</span><h2>Palette</h2>
+      <div class="entete-actions">
+        <button class="btn" id="btn-gerer" type="button" aria-haspopup="menu">Gérer
+          <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+        <button class="btn" id="btn-exporter" type="button" aria-haspopup="menu">Exporter
+          <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+      </div>
+    </div>
+    <button class="choix-palette" id="choix-palette" type="button" aria-haspopup="menu" title="Changer de palette">
+      <span class="cp-nom" id="pal-nom"></span>
+      <span class="cp-compte" id="pal-compte"></span>
+      <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+    </button>
+    <div class="bande" id="bande"></div>
+    <ol class="liste" id="liste"></ol>
+    <div class="pied">
+      <span id="pied-info"></span>
+      <button class="btn" id="btn-copier-hex" type="button">Copier les HEX</button>
+    </div>
+    <input type="file" id="fichier-import" accept=".json,.gpl,.txt,.css,.scss" multiple hidden>
+  </section>
+</main>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="depot" aria-hidden="true">
+  <div><p>Déposer ici</p><span>Image : à analyser · .json, .gpl, .txt : palette à importer</span></div>
+</div>
+
+<dialog id="dialogue">
+  <form method="dialog">
+    <p class="dlg-titre" id="dlg-titre"></p>
+    <p class="dlg-message" id="dlg-message"></p>
+    <input id="dlg-champ" maxlength="60" spellcheck="false" autocomplete="off">
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="dlg-annuler">Annuler</button>
+      <button class="btn principal" type="submit" value="ok" id="dlg-ok">Valider</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/couleur.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

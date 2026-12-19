@@ -1,0 +1,14 @@
+# Photos de travail non utilisées par Overflowing Palette (environ 33 Mo) : gardées sur le PC, pas mises en ligne
+assets/05/img/*
+!assets/05/img/tuto.jpg
+assets/05/assets/img/
+
+# Anciennes images que le site n'utilise plus
+assets/img/image 11.png
+assets/img/localhost_5173_*
+assets/img/lumi.jpg
+imges/
+
+Thumbs.db
+desktop.ini
+.DS_Store

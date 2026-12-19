@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compresser, convertir &amp; PDF — Mes outils</title>
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="css/fichiers.css">
+</head>
+<body data-mode="compresser">
+<header class="haut">
+  <a class="back" href="../" data-mes-outils title="Revenir à Mes outils">← Mes outils</a>
+  <span class="marque">Compresser, convertir &amp; PDF</span>
+  <span class="etat">Local · rien n'est envoyé en ligne</span>
+</header>
+
+<nav class="onglets" role="tablist" aria-label="Outil">
+  <button class="onglet" role="tab" data-mode="compresser"><span class="n">01</span><span class="t">Compresser</span><span class="d">Alléger images, PDF et audio</span></button>
+  <button class="onglet" role="tab" data-mode="convertir"><span class="n">02</span><span class="t">Convertir</span><span class="d">Format, dimensions, orientation, favicon</span></button>
+  <button class="onglet" role="tab" data-mode="pdf"><span class="n">03</span><span class="t">PDF</span><span class="d">Fusionner, séparer, extraire, pivoter</span></button>
+</nav>
+
+<div class="cadre">
+  <aside class="cote">
+    <span class="kicker">Réglages</span>
+
+    <section class="reglages" data-pour="compresser">
+      <label class="champ" id="cNiveauChamp"><span class="lab">Niveau</span>
+        <select id="cNiveau">
+          <option value="55">Léger — poids minimal</option>
+          <option value="75">Équilibré</option>
+          <option value="90">Fidèle — qualité maximale</option>
+          <option value="perso">Sur mesure</option>
+        </select>
+      </label>
+      <label class="champ" id="cQChamp"><span class="lab">Qualité <b id="cQVal">75</b></span>
+        <input type="range" id="cQ" min="20" max="100">
+      </label>
+      <label class="champ" id="cFormatChamp"><span class="lab">Format des images</span>
+        <select id="cFormat">
+          <option value="webp">WebP — le plus léger</option>
+          <option value="jpeg">JPEG — compatible partout</option>
+          <option value="png">PNG — sans perte</option>
+        </select>
+      </label>
+      <label class="champ" id="cMaxChamp"><span class="lab">Taille maximale</span>
+        <select id="cMax">
+          <option value="0">Originale</option><option value="3840">3840 px</option><option value="2560">2560 px</option>
+          <option value="1920">1920 px</option><option value="1280">1280 px</option><option value="1024">1024 px</option><option value="800">800 px</option>
+        </select>
+      </label>
+      <label class="champ" id="cCibleChamp"><span class="lab">Poids maximum par image</span>
+        <select id="cCible">
+          <option value="0">Pas de limite</option><option value="102400">100 Ko</option><option value="256000">250 Ko</option><option value="512000">500 Ko</option>
+          <option value="1048576">1 Mo</option><option value="2097152">2 Mo</option><option value="5242880">5 Mo</option>
+        </select>
+      </label>
+      <label class="champ" id="cAudioChamp" hidden><span class="lab">Qualité audio</span>
+        <select id="cAudio">
+          <optgroup label="Musique">
+            <option value="v0">Fidèle — ≈ 245 kbit/s</option>
+            <option value="v2">Transparente — ≈ 190 kbit/s</option>
+            <option value="v4">Équilibrée — ≈ 165 kbit/s</option>
+            <option value="v6">Légère — ≈ 115 kbit/s</option>
+          </optgroup>
+          <optgroup label="Voix, podcast — en mono">
+            <option value="m4">Claire — ≈ 80 kbit/s</option>
+            <option value="m8">Compacte — ≈ 48 kbit/s</option>
+          </optgroup>
+        </select>
+      </label>
+      <label class="champ"><span class="lab">Noms des fichiers</span>
+        <select id="cNom">
+          <option value="suffixe">Ajouter « -compressee »</option>
+          <option value="meme">Garder le nom d'origine</option>
+        </select>
+      </label>
+      <label class="champ" id="cMetaChamp"><span class="lab">Métadonnées</span>
+        <select id="cMeta">
+          <option value="garder">Conserver</option>
+          <option value="retirer">Retirer — auteur, logiciel, dates</option>
+        </select>
+      </label>
+      <p class="note" id="cNote"></p>
+    </section>
+
+    <section class="reglages" data-pour="convertir" hidden>
+      <label class="champ"><span class="lab">Format</span>
+        <select id="vFormat">
+          <option value="png">PNG — sans perte, transparence</option>
+          <option value="jpeg">JPEG — photos</option>
+          <option value="webp">WebP — léger, transparence</option>
+          <option value="ico">ICO — favicon multi-taille</option>
+        </select>
+      </label>
+      <label class="champ" id="vQChamp"><span class="lab">Qualité <b id="vQVal">90</b></span>
+        <input type="range" id="vQ" min="30" max="100">
+      </label>
+      <label class="champ" id="vTailleChamp"><span class="lab">Dimensions</span>
+        <select id="vTaille">
+          <option value="orig">Originales</option>
+          <optgroup label="Plus grand côté">
+            <option value="max:3840">3840 px</option><option value="max:1920">1920 px</option><option value="max:1280">1280 px</option><option value="max:800">800 px</option>
+          </optgroup>
+          <optgroup label="Réseaux sociaux">
+            <option value="box:1080x1080">Instagram carré · 1080×1080</option>
+            <option value="box:1080x1350">Instagram portrait · 1080×1350</option>
+            <option value="box:1080x1920">Story / Reel · 1080×1920</option>
+            <option value="box:1280x720">Miniature YouTube · 1280×720</option>
+            <option value="box:1200x630">Facebook / lien · 1200×630</option>
+            <option value="box:1500x500">Bannière X · 1500×500</option>
+          </optgroup>
+          <optgroup label="Icônes">
+            <option value="box:512x512">Icône 512×512</option>
+            <option value="box:180x180">Apple touch 180×180</option>
+            <option value="box:32x32">Favicon 32×32</option>
+          </optgroup>
+          <optgroup label="Sur mesure">
+            <option value="perso">Personnalisées…</option>
+          </optgroup>
+        </select>
+      </label>
+      <div class="champ" id="vPersoChamp"><span class="lab">Largeur × hauteur</span>
+        <span class="duo"><input class="texte" id="vL" type="number" min="1" max="10000" aria-label="Largeur"><span>×</span><input class="texte" id="vH" type="number" min="1" max="10000" aria-label="Hauteur"><span>px</span></span>
+      </div>
+      <label class="champ" id="vAjustChamp"><span class="lab">Ajustement</span>
+        <select id="vAjust">
+          <option value="cover">Remplir — rogne les bords</option>
+          <option value="contain">Contenir — ajoute des marges</option>
+        </select>
+      </label>
+      <label class="champ" id="vFondChamp"><span class="lab">Fond des marges</span>
+        <select id="vFond"><option value="transparent">Transparent</option><option value="#ffffff">Blanc</option><option value="#000000">Noir</option></select>
+      </label>
+      <label class="champ"><span class="lab">Orientation</span>
+        <select id="vOrient">
+          <option value="0">Inchangée</option>
+          <option value="r1">Pivoter de 90° à droite</option>
+          <option value="r3">Pivoter de 90° à gauche</option>
+          <option value="r2">Pivoter de 180°</option>
+          <option value="fh">Miroir horizontal</option>
+          <option value="fv">Miroir vertical</option>
+        </select>
+      </label>
+      <p class="note" id="vNote"></p>
+    </section>
+
+    <section class="reglages" data-pour="pdf" hidden>
+      <label class="champ"><span class="lab">Résultat</span>
+        <select id="pSortie">
+          <option value="fusion">Un seul PDF — tout fusionner</option>
+          <option value="fichier">Un PDF par fichier</option>
+          <option value="page">Un PDF par page — séparer</option>
+        </select>
+      </label>
+      <label class="champ"><span class="lab" id="pNomLab">Nom du fichier</span>
+        <span class="suffixe"><input class="texte" id="pNom" type="text" spellcheck="false" autocomplete="off"><span id="pExt">.pdf</span></span>
+      </label>
+      <label class="champ"><span class="lab">Compression</span>
+        <select id="pComp">
+          <option value="aucune">Aucune — images intactes</option>
+          <option value="legere">Légère — 85 %, 2480 px</option>
+          <option value="equilibree">Équilibrée — 72 %, 1754 px</option>
+          <option value="forte">Forte — 55 %, 1240 px</option>
+        </select>
+      </label>
+      <label class="champ"><span class="lab">Pages des images</span>
+        <select id="pPage">
+          <option value="a4">A4 avec marges</option>
+          <option value="a4-plein">A4 sans marges</option>
+          <option value="image">Aux proportions de l'image</option>
+        </select>
+      </label>
+      <label class="champ"><span class="lab">Métadonnées</span>
+        <select id="pMeta">
+          <option value="garder">Conserver</option>
+          <option value="retirer">Retirer — auteur, logiciel, dates</option>
+        </select>
+      </label>
+      <p class="note">Glissez les lignes par leur poignée pour changer l'ordre. « Pages » garde une partie d'un PDF : <code>1-3, 7</code> ou <code>5-</code> (de la 5 à la fin).</p>
+    </section>
+
+    <span class="pied">Tout est traité sur cet ordinateur.</span>
+  </aside>
+
+  <main class="zone">
+    <label id="drop" class="drop" tabindex="0">
+      <input type="file" id="file" multiple hidden>
+      <span class="drop-t" id="dropT">Déposez vos images ou vos PDF</span>
+      <span class="drop-s">ou <u>parcourez vos fichiers</u> · Ctrl+V pour coller</span>
+    </label>
+    <ul id="list" class="liste" hidden></ul>
+    <footer class="barre">
+      <div class="sum" id="sum"></div>
+      <div class="actions">
+        <button class="btn ghost" id="clear" type="button">Vider</button>
+        <button class="btn primary" id="go" type="button">Tout télécharger</button>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/fichiers.js"></script>
+</body>
+</html>

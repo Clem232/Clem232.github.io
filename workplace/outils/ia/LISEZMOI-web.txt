@@ -1,0 +1,12 @@
+Version web du modèle de détourage : isnet-web.onnx
+====================================================
+
+Même modèle que isnet-general-use.onnx (IS-Net, Xuebin Qin et al., ECCV 2022, licence Apache 2.0,
+voir LICENCES.txt), réenregistré le 19/12/2026 avec ses poids en float16 pour passer sous la limite
+de 100 Mo par fichier de GitHub : 90,6 Mo au lieu de 178,6 Mo.
+
+Chaque poids float16 est suivi d'un nœud Cast vers float32 : onnxruntime les replie à l'ouverture,
+les calculs restent en float32. Écart mesuré avec le modèle d'origine : 0,0008 au plus (sortie entre 0 et 1).
+
+Utilisé par js/ia-web.js, dans le navigateur (onnxruntime-web, licence MIT, js/vendor/ort/).
+Aucune image ne quitte l'appareil.

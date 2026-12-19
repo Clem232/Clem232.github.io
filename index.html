@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Portfolio de Klement Rrotaj, designer d’interface à Strasbourg. Projets, compétences et disponibilité.">
+	<meta name="theme-color" content="#c3c7bf">
+	<title>Klement Rrotaj, portfolio</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+	<link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+	<link rel="manifest" href="favicon_io/site.webmanifest">
+	<script>
+		(function () {
+			var root = document.documentElement;
+			try {
+				if (localStorage.getItem("portfolio-theme") === "dark") root.classList.add("dark-theme");
+				if (localStorage.getItem("portfolio-large-text") === "true") root.classList.add("large-text");
+			} catch (error) {}
+			if (location.protocol === "file:") {
+				root.classList.add("is-local-file");
+				return;
+			}
+			var probe = document.createElement("canvas");
+			var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			if (!calm && (probe.getContext("webgl2") || probe.getContext("webgl"))) root.classList.add("has-folio");
+		})();
+	</script>
+	<link rel="stylesheet" href="portfolio.css?v=8">
+	<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+	<script src="script.js?v=12" defer></script>
+	<script type="module" src="folio.js?v=4" onerror="document.documentElement.classList.remove('has-folio')"></script>
+</head>
+<body class="home">
+	<a class="skip-link" href="#sommaire" data-fr="Aller aux projets" data-en="Skip to projects">Aller aux projets</a>
+
+	<main id="main-content">
+		<section class="folio" aria-labelledby="site-title">
+			<div class="folio-stage">
+				<canvas class="folio-canvas" aria-hidden="true"></canvas>
+
+				<header class="masthead">
+					<div class="masthead-id">
+						<h1 id="site-title">Klement Rrotaj</h1>
+						<p data-fr="Master 1 Design des Environnements Numériques à Strasbourg." data-en="Master’s student in Digital Environments Design in Strasbourg.">Master 1 Design des Environnements Numériques à Strasbourg.</p>
+						<p data-fr="Je cherche un stage en design et conception, dès le 1er février 2027, pour 2 à 6 mois." data-en="Looking for a design internship from February 1, 2027, for 2 to 6 months.">Je cherche un stage en design et conception, dès le 1er février 2027, pour 2 à 6 mois.</p>
+					</div>
+					<div class="masthead-tools">
+						<nav class="site-nav" aria-label="Navigation principale" data-aria-fr="Navigation principale" data-aria-en="Main navigation">
+							<a href="#parcours" data-fr="Parcours" data-en="Background">Parcours</a>
+							<a href="ia.html" data-fr="Avec l’IA" data-en="With AI">Avec l’IA</a>
+							<a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+							<a href="diaporama.html" data-fr="Diaporama" data-en="Slideshow">Diaporama</a>
+							<a href="assets/CV_MASTER.pdf" target="_blank" rel="noopener noreferrer" data-fr="Mon CV" data-en="My CV">Mon CV</a>
+						</nav>
+						<div class="reading-tools">
+							<button id="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button>
+							<button id="font-size-toggle" type="button" aria-label="Augmenter la taille du texte" aria-pressed="false">A+</button>
+							<button id="theme-toggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false">Sombre</button>
+						</div>
+					</div>
+				</header>
+
+				<p class="file-note" data-fr="Vous regardez ce fichier hors ligne. Ouvrez le dossier avec un serveur local, par exemple Live Server, pour voir le dépliant en 3D." data-en="You are viewing this file offline. Open the folder with a local server, such as Live Server, to see the 3D folded sheet.">Vous regardez ce fichier hors ligne. Ouvrez le dossier avec un serveur local, par exemple Live Server, pour voir le dépliant en 3D.</p>
+
+				<nav class="sommaire" id="sommaire" aria-labelledby="sommaire-title">
+					<h2 class="sommaire-title" id="sommaire-title" data-fr="Projets" data-en="Projects">Projets</h2>
+					<ol>
+						<li><a class="entry" href="project.html?project=07" data-image="assets/img/ellike-titre.jpg" data-layout="plate-top">
+							<img class="entry-thumb" src="assets/img/ellike-titre.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="Ellike" data-en="Ellike">Ellike</span>
+							<span class="entry-note" data-fr="Aventure sous-marine en 2D, peinte à l’aquarelle et jouable dans le navigateur. Codée avec une IA, sous ma direction." data-en="A 2D underwater adventure, painted in watercolor and playable in the browser. Coded with an AI, under my direction.">Aventure sous-marine en 2D, peinte à l’aquarelle et jouable dans le navigateur. Codée avec une IA, sous ma direction.</span>
+							<span class="entry-meta" data-fr="Jeu WebGL et IA, 2026" data-en="WebGL game and AI, 2026">Jeu WebGL et IA, 2026</span>
+						</a></li>
+						<li><a class="entry" href="project.html?project=06" data-image="assets/img/gazette-bureau.jpg" data-layout="plate-top">
+							<img class="entry-thumb" src="assets/img/gazette-bureau.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="The London Gazette" data-en="The London Gazette">The London Gazette</span>
+							<span class="entry-note" data-fr="Agrégateur de flux RSS conçu comme le bureau d’un détective dans le Londres de 1891." data-en="RSS feed aggregator designed as a detective’s desk in 1891 London.">Agrégateur de flux RSS conçu comme le bureau d’un détective dans le Londres de 1891.</span>
+							<span class="entry-meta" data-fr="Agrégateur et jeu, 2026" data-en="Aggregator and game, 2026">Agrégateur et jeu, 2026</span>
+						</a></li>
+						<li><a class="entry" href="project.html?project=05" data-image="assets/img/lumi-flux.jpg" data-layout="plate-inset" data-fit="contain">
+							<img class="entry-thumb" src="assets/img/lumi-flux.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="Lumi" data-en="Lumi">Lumi</span>
+							<span class="entry-note" data-fr="Réseau social de mode en Vue.js, où l’on parcourt les looks par couleur." data-en="Fashion social network built with Vue.js, where looks are browsed by color.">Réseau social de mode en Vue.js, où l’on parcourt les looks par couleur.</span>
+							<span class="entry-meta" data-fr="Vue.js et API Node, 2026" data-en="Vue.js and Node API, 2026">Vue.js et API Node, 2026</span>
+						</a></li>
+						<li><a class="entry" href="project.html?project=02" data-image="assets/img/comingsoon-app-screen.jpg" data-layout="plate-left" data-fit="contain">
+							<img class="entry-thumb" src="assets/img/comingsoon-app-screen.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="ComingSoon App" data-en="ComingSoon App">ComingSoon App</span>
+							<span class="entry-note" data-fr="Refonte UX/UI d’une application mobile de découverte de films, jeux et séries." data-en="UX/UI redesign of a mobile app for discovering films, games and series.">Refonte UX/UI d’une application mobile de découverte de films, jeux et séries.</span>
+							<span class="entry-meta" data-fr="Mobile, stage, 2025" data-en="Mobile, internship, 2025">Mobile, stage, 2025</span>
+						</a></li>
+						<li><a class="entry" href="project.html?project=04" data-image="assets/img/overflowing-grille.jpg" data-layout="plate-inset" data-fit="contain">
+							<img class="entry-thumb" src="assets/img/overflowing-grille.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="Overflowing Palette" data-en="Overflowing Palette">Overflowing Palette</span>
+							<span class="entry-note" data-fr="Conception et développement d’un puzzle stratégique autour de la couleur, jouable directement." data-en="Design and development of a strategy puzzle built around color, playable directly.">Conception et développement d’un puzzle stratégique autour de la couleur, jouable directement.</span>
+							<span class="entry-meta" data-fr="Jeu et IA, 2026" data-en="Game and AI, 2026">Jeu et IA, 2026</span>
+						</a></li>
+						<li><a class="entry" href="project.html?project=03" data-image="assets/img/whoami-gameplay.jpg" data-layout="plate-top">
+							<img class="entry-thumb" src="assets/img/whoami-gameplay.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="WhoAmI?" data-en="WhoAmI?">WhoAmI?</span>
+							<span class="entry-note" data-fr="Jeu de déduction quotidien : conception UX/UI et prototype." data-en="Daily guessing game: UX/UI design and prototype.">Jeu de déduction quotidien : conception UX/UI et prototype.</span>
+							<span class="entry-meta" data-fr="Jeu et UI kit, 2025" data-en="Game and UI kit, 2025">Jeu et UI kit, 2025</span>
+						</a></li>
+						<li><a class="entry" href="project.html?project=01" data-image="assets/img/parfum.jpg" data-layout="plate-right" data-fit="contain">
+							<img class="entry-thumb" src="assets/img/parfum.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="Campagne Parfum" data-en="Perfume Campaign">Campagne Parfum</span>
+							<span class="entry-note" data-fr="Direction artistique et identité visuelle pour une campagne de parfum fictive." data-en="Art direction and visual identity for a fictional perfume campaign.">Direction artistique et identité visuelle pour une campagne de parfum fictive.</span>
+							<span class="entry-meta" data-fr="Branding et vidéo, 2024" data-en="Branding and video, 2024">Branding et vidéo, 2024</span>
+						</a></li>
+						<li><a class="entry" href="https://fluffy-licorice-cc927e.netlify.app/" target="_blank" rel="noopener noreferrer" data-image="assets/img/opendata-accueil.jpg" data-layout="plate-inset" data-fit="contain">
+							<img class="entry-thumb" src="assets/img/opendata-accueil.jpg" alt="" loading="lazy">
+							<span class="entry-name" data-fr="Open Data Finance" data-en="Open Data Finance">Open Data Finance</span>
+							<span class="entry-note" data-fr="Alternance UX/UI et front-end, de septembre 2025 à août 2026 : une plateforme fintech pour investisseurs institutionnels." data-en="UX/UI and front-end apprenticeship, from September 2025 to August 2026: a fintech platform for institutional investors.">Alternance UX/UI et front-end, de septembre 2025 à août 2026 : une plateforme fintech pour investisseurs institutionnels.</span>
+							<span class="entry-meta" data-fr="Fintech, alternance, 2025 à 2026" data-en="Fintech, apprenticeship, 2025 to 2026">Fintech, alternance, 2025 à 2026</span>
+						</a></li>
+					</ol>
+				</nav>
+
+				<p class="folio-hint" data-fr="Faites défiler ou tirez la feuille pour la déplier." data-en="Scroll or pull the sheet to unfold it.">Faites défiler ou tirez la feuille pour la déplier.</p>
+			</div>
+		</section>
+
+		<section class="parcours" id="parcours" aria-labelledby="parcours-title">
+			<h2 id="parcours-title" data-fr="Parcours" data-en="Background">Parcours</h2>
+			<div class="parcours-text">
+				<p class="lead" data-fr="Après un stage chez HEADCRAB et une année d’alternance chez Open Data Finance, je suis en Master 1 Design des Environnements Numériques à Strasbourg." data-en="After an internship at HEADCRAB and a year-long apprenticeship at Open Data Finance, I am now a first-year Master’s student in Digital Environments Design in Strasbourg.">Après un stage chez HEADCRAB et une année d’alternance chez Open Data Finance, je suis en Master 1 Design des Environnements Numériques à Strasbourg.</p>
+				<p data-fr="Ces projets ont été réalisés dans le cadre de mes études, de mon travail et de projets personnels." data-en="These projects were completed as part of my studies, my work and personal projects.">Ces projets ont été réalisés dans le cadre de mes études, de mon travail et de projets personnels.</p>
+				<p><span data-fr="Depuis 2026, je code une partie de mes projets avec une IA, Claude Code. Je le dis clairement, et je montre comment nous travaillons :" data-en="Since 2026, I have been coding some of my projects with an AI, Claude Code. I say so openly, and I show how we work together:">Depuis 2026, je code une partie de mes projets avec une IA, Claude Code. Je le dis clairement, et je montre comment nous travaillons :</span> <a href="ia.html" data-fr="ce que je fais, ce que fait l’IA." data-en="what I do, what the AI does.">ce que je fais, ce que fait l’IA.</a></p>
+
+				<details class="practical">
+					<summary data-fr="Détails pratiques pour un stage" data-en="Practical details for an internship">Détails pratiques pour un stage</summary>
+					<p data-fr="Stage ou semestre à l’étranger, selon l’opportunité. Mobilité possible en Alsace, partout en France ou à l’étranger." data-en="Internship or semester abroad, depending on the opportunity. Open to placements in Alsace, elsewhere in France, or abroad.">Stage ou semestre à l’étranger, selon l’opportunité. Mobilité possible en Alsace, partout en France ou à l’étranger.</p>
+					<p data-fr="Convention de stage nécessaire. Gratification obligatoire à partir de 2 mois." data-en="An internship agreement is required. Compensation is mandatory for internships of 2 months or more.">Convention de stage nécessaire. Gratification obligatoire à partir de 2 mois.</p>
+					<ul>
+						<li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F16734" target="_blank" rel="noopener noreferrer" data-fr="Stage étudiant, règles et droits (Service-Public)" data-en="Student internship, rules and rights (Service-Public)">Stage étudiant, règles et droits (Service-Public)</a></li>
+						<li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F20559" target="_blank" rel="noopener noreferrer" data-fr="Accueillir un stagiaire, obligations de l’employeur" data-en="Hosting an intern, employer obligations">Accueillir un stagiaire, obligations de l’employeur</a></li>
+						<li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F32131" target="_blank" rel="noopener noreferrer" data-fr="Gratification minimale (Service-Public)" data-en="Minimum internship pay (Service-Public)">Gratification minimale (Service-Public)</a></li>
+						<li><a href="https://www.urssaf.fr/accueil/employeur/embaucher-gerer-salaries/embaucher/stagiaire-etudiant.html" target="_blank" rel="noopener noreferrer" data-fr="Cotisations (Urssaf)" data-en="Contributions (Urssaf)">Cotisations (Urssaf)</a></li>
+					</ul>
+				</details>
+
+				<h3 data-fr="Ce que je sais faire" data-en="What I can do">Ce que je sais faire</h3>
+				<dl class="savoirs">
+					<div><dt data-fr="Design d’interface" data-en="Interface design">Design d’interface</dt><dd data-fr="UI/UX, Figma, design systems, prototypage" data-en="UI/UX, Figma, design systems, prototyping">UI/UX, Figma, design systems, prototypage</dd></div>
+					<div><dt data-fr="Direction visuelle" data-en="Art direction">Direction visuelle</dt><dd data-fr="Direction artistique, identité visuelle" data-en="Art direction, visual identity">Direction artistique, identité visuelle</dd></div>
+					<div><dt data-fr="Développement" data-en="Development">Développement</dt><dd>Vue 3, Nuxt, TypeScript, Pinia, Tailwind, Three.js</dd></div>
+					<div><dt data-fr="3D et jeu" data-en="3D and games">3D et jeu</dt><dd>Blender, Unity</dd></div>
+					<div><dt data-fr="Accessibilité" data-en="Accessibility">Accessibilité</dt><dd data-fr="Contrastes, navigation clavier, repères RGAA" data-en="Color contrast, keyboard navigation, RGAA guidelines">Contrastes, navigation clavier, repères RGAA</dd></div>
+				</dl>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer" id="contact" aria-labelledby="contact-title">
+		<h2 id="contact-title" data-fr="Une opportunité de stage ? Parlons-en." data-en="An internship opportunity? Let’s talk.">Une opportunité de stage ? Parlons-en.</h2>
+		<a class="contact-mail" href="mailto:krrotaj@gmail.com">krrotaj@gmail.com</a>
+		<div class="contact-actions">
+			<button class="copy-contact" type="button" data-copy-value="krrotaj@gmail.com" data-aria-fr="Copier l’adresse e-mail" data-aria-en="Copy email address"><span class="copy-action" data-fr="Copier l’e-mail" data-en="Copy email">Copier l’e-mail</span> <span class="copy-status" role="status" aria-live="polite"></span></button>
+			<button class="copy-contact" type="button" data-copy-value="0767865132" data-aria-fr="Copier le numéro de téléphone" data-aria-en="Copy phone number"><span class="copy-action" data-fr="Copier le téléphone" data-en="Copy phone">Copier le téléphone</span> <span class="copy-status" role="status" aria-live="polite"></span></button>
+			<a href="https://www.linkedin.com/in/klement-rrotaj/?isSelfProfile=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			<a href="https://github.com/Clem232" target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="assets/CV_MASTER.pdf" target="_blank" rel="noopener noreferrer" data-fr="Mon CV" data-en="My CV">Mon CV</a>
+		</div>
+		<p class="rights" data-fr="© 2026 Klement Rrotaj. Le contenu de ce site et ses visuels sont sa propriété." data-en="© 2026 Klement Rrotaj. The content and visuals of this site are his property.">© 2026 Klement Rrotaj. Le contenu de ce site et ses visuels sont sa propriété.</p>
+	</footer>
+
+	<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie" data-aria-fr="Image agrandie" data-aria-en="Enlarged image">
+		<button class="lightbox-close" type="button" id="lightbox-close" data-fr="Fermer" data-en="Close">Fermer</button>
+		<img class="lightbox-image" id="lightbox-image" src="" alt="">
+		<p class="lightbox-caption" id="lightbox-caption"></p>
+	</div>
+</body>
+</html>

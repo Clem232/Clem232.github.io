@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retouche &amp; détourage — Mes outils</title>
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" data-mes-outils title="Revenir à Mes outils"><span class="logo" data-icon="back"></span><span>Mes outils</span></a>
+  <span class="outil-nom">Retouche &amp; détourage</span>
+  <span class="sep"></span>
+  <button id="btnOpen" class="tb" title="Ouvrir une ou plusieurs images (Ctrl+O)"><i data-icon="folder"></i><span>Ouvrir</span></button>
+  <button id="btnPaste" class="tb" title="Coller une image du presse-papiers (Ctrl+V)"><i data-icon="clipboard"></i><span>Coller</span></button>
+  <span class="sep"></span>
+  <button id="btnUndo" class="tb ic" title="Annuler (Ctrl+Z)"><i data-icon="undo"></i></button>
+  <button id="btnRedo" class="tb ic" title="Rétablir (Ctrl+Y)"><i data-icon="redo"></i></button>
+  <button id="btnOriginal" class="tb ic" title="Revenir à l'image d'origine"><i data-icon="history"></i></button>
+  <div class="doc" id="docTitle"></div>
+  <button id="btnAide" class="tb" title="Raccourcis clavier (?)"><i data-icon="keyboard"></i><span>Raccourcis</span></button>
+  <button id="btnExport" class="tb primary" title="Exporter l'image (Ctrl+S)"><i data-icon="download"></i><span>Exporter</span></button>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+</header>
+
+<main>
+  <nav id="rail" aria-label="Catégories d'outils"></nav>
+
+  <section id="stage">
+    <div id="viewport">
+      <div id="canvasWrap" hidden>
+        <canvas id="view"></canvas>
+        <div id="cropBox" hidden></div>
+        <div id="selBox" hidden></div>
+        <div id="brushCursor" hidden></div>
+      </div>
+    </div>
+    <div id="dropHint" class="drop">
+      <div class="drop-inner">
+        <div class="drop-ic" data-icon="image"></div>
+        <div class="big">Déposez une image ici</div>
+        <div class="sub">ou plusieurs à la fois pour créer un collage</div>
+        <div class="drop-btns">
+          <button class="primary" id="dhOpen"><i data-icon="folder"></i><span>Ouvrir une image</span></button>
+          <button id="dhCollage"><i data-icon="collage"></i><span>Créer un collage</span></button>
+        </div>
+        <div class="small">Ctrl+V pour coller · tout le traitement reste dans votre navigateur</div>
+      </div>
+    </div>
+    <div id="zoomBar" class="float" hidden>
+      <button id="btnZoomOut" title="Zoom arrière (molette)"><i data-icon="zoomOut"></i></button>
+      <button id="zoomLabel" class="zl" title="Taille réelle (100 %)">—</button>
+      <button id="btnZoomIn" title="Zoom avant (molette)"><i data-icon="zoomIn"></i></button>
+      <button id="btnFit" title="Ajuster à la fenêtre"><i data-icon="fit"></i></button>
+      <span id="cmpGroup" class="cmpg"><span class="sep"></span>
+      <button id="btnCompare" title="Maintenir pour voir l'image sans l'effet en cours (touche \)"><i data-icon="compare"></i><span>Avant / après</span></button></span>
+    </div>
+    <div id="busy" hidden><div class="spinner"></div><span id="busyText">Traitement…</span></div>
+    <div id="statusbar">
+      <span id="stDims">Aucune image</span><span id="stPos"></span><span id="stPix"></span>
+      <span id="stPending" hidden>Aperçu — pas encore appliqué</span><span id="stMsg"></span>
+    </div>
+  </section>
+
+  <aside id="panel"></aside>
+</main>
+
+<dialog id="exportDlg">
+  <form method="dialog" id="exportForm">
+    <h3><i data-icon="download"></i>Exporter l'image</h3>
+    <p class="hint" id="exDims"></p>
+    <div class="row"><label>Format</label>
+      <select id="exFormat">
+        <option value="png">PNG — sans perte (transparence exacte)</option>
+        <option value="webp-lossless">WebP — sans perte</option>
+        <option value="webp">WebP — léger</option>
+        <option value="jpeg">JPEG — léger (fond opaque)</option>
+      </select></div>
+    <div class="row" id="exQRow"><label>Qualité <b id="exQVal">92</b></label><input type="range" id="exQ" min="1" max="100" value="92"></div>
+    <div class="row" id="exBgRow"><label>Couleur de fond (JPEG)</label><input type="color" id="exBg" value="#ffffff"></div>
+    <div class="row chk"><label><input type="checkbox" id="exZero" checked> Effacer les couleurs cachées sous la transparence (fichier plus léger)</label></div>
+    <div class="row"><label>Nom du fichier</label><input type="text" id="exName" value="image"></div>
+    <p class="hint" id="exInfo"></p>
+    <menu>
+      <button value="cancel">Annuler</button>
+      <button id="exCopy" value="copy"><i data-icon="copy"></i>Copier</button>
+      <button id="exGo" class="primary" value="go"><i data-icon="download"></i>Télécharger</button>
+    </menu>
+  </form>
+</dialog>
+
+<dialog id="aideDlg">
+  <form method="dialog">
+    <h3><i data-icon="keyboard"></i>Raccourcis clavier</h3>
+    <p class="hint">Ils marchent partout dans l'Atelier, sauf pendant la saisie d'un texte. Touche <kbd>?</kbd> pour rouvrir cette liste.</p>
+    <div id="aideListe" class="aide-liste"></div>
+    <menu><button value="ok" class="primary">Fermer</button></menu>
+  </form>
+</dialog>
+
+<script src="js/engine.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/collage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

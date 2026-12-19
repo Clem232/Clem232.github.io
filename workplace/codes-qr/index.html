@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codes QR — Mes outils</title>
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="tete">
+    <div class="titre">
+      <a class="retour" href="../" data-mes-outils title="Revenir à Mes outils">← Mes outils</a>
+      <h1>Codes QR<span class="dot" aria-hidden="true"></span></h1>
+    </div>
+    <p>Fabriqué ici, sur ce PC : pas de compte, pas de suivi, pas de date d'expiration.</p>
+  </header>
+
+  <section class="panneau" aria-label="Contenu du code">
+    <label class="champ">
+      <span class="etiquette">Contenu</span>
+      <select id="type">
+        <option value="lien">Lien ou texte</option>
+        <option value="wifi">Wi-Fi</option>
+        <option value="contact">Contact</option>
+        <option value="email">E-mail</option>
+        <option value="sms">SMS</option>
+        <option value="tel">Téléphone</option>
+      </select>
+    </label>
+
+    <div class="formulaire" data-type="lien">
+      <label class="champ plein">
+        <span class="etiquette">Adresse ou texte</span>
+        <textarea id="lien" rows="4" placeholder="https://…" spellcheck="false"></textarea>
+      </label>
+    </div>
+
+    <div class="formulaire" data-type="wifi" hidden>
+      <label class="champ plein"><span class="etiquette">Nom du réseau</span><input id="wifi-nom" autocomplete="off" spellcheck="false"></label>
+      <label class="champ plein mdp">
+        <span class="etiquette">Mot de passe</span>
+        <span class="saisie"><input id="wifi-mdp" type="password" autocomplete="off" spellcheck="false"><button class="voir" type="button" aria-pressed="false">Afficher</button></span>
+      </label>
+      <label class="champ">
+        <span class="etiquette">Sécurité</span>
+        <select id="wifi-secu"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">Aucune</option></select>
+      </label>
+      <label class="case"><input id="wifi-cache" type="checkbox"><span>Réseau masqué</span></label>
+      <p class="note">Les invités scannent le code et se connectent sans taper le mot de passe. Il n'est pas enregistré.</p>
+    </div>
+
+    <div class="formulaire" data-type="contact" hidden>
+      <label class="champ"><span class="etiquette">Prénom</span><input id="c-prenom" autocomplete="off"></label>
+      <label class="champ"><span class="etiquette">Nom</span><input id="c-nom" autocomplete="off"></label>
+      <label class="champ"><span class="etiquette">Téléphone</span><input id="c-tel" type="tel" autocomplete="off"></label>
+      <label class="champ"><span class="etiquette">E-mail</span><input id="c-mail" type="email" autocomplete="off" spellcheck="false"></label>
+      <label class="champ"><span class="etiquette">Société</span><input id="c-org" autocomplete="off"></label>
+      <label class="champ"><span class="etiquette">Site web</span><input id="c-site" autocomplete="off" spellcheck="false"></label>
+    </div>
+
+    <div class="formulaire" data-type="email" hidden>
+      <label class="champ plein"><span class="etiquette">Adresse</span><input id="m-adr" type="email" autocomplete="off" spellcheck="false"></label>
+      <label class="champ plein"><span class="etiquette">Objet</span><input id="m-objet" autocomplete="off"></label>
+      <label class="champ plein"><span class="etiquette">Message</span><textarea id="m-texte" rows="3"></textarea></label>
+    </div>
+
+    <div class="formulaire" data-type="sms" hidden>
+      <label class="champ plein"><span class="etiquette">Numéro</span><input id="s-num" type="tel" autocomplete="off"></label>
+      <label class="champ plein"><span class="etiquette">Message</span><textarea id="s-texte" rows="3"></textarea></label>
+    </div>
+
+    <div class="formulaire" data-type="tel" hidden>
+      <label class="champ plein"><span class="etiquette">Numéro</span><input id="t-num" type="tel" autocomplete="off" placeholder="06 12 34 56 78"></label>
+    </div>
+
+    <details class="apparence">
+      <summary><span>Apparence</span><span class="resume" id="resume"></span></summary>
+      <div class="grille-options">
+        <label class="champ">
+          <span class="etiquette">Correction</span>
+          <select id="correction">
+            <option value="L">Faible · 7 %</option>
+            <option value="M" selected>Moyenne · 15 %</option>
+            <option value="Q">Haute · 25 %</option>
+            <option value="H">Maximale · 30 %</option>
+          </select>
+        </label>
+        <label class="champ">
+          <span class="etiquette">Marge</span>
+          <select id="marge">
+            <option value="0">Aucune</option>
+            <option value="2">Fine</option>
+            <option value="4" selected>Normale</option>
+            <option value="6">Large</option>
+          </select>
+        </label>
+        <div class="champ">
+          <span class="etiquette">Couleurs</span>
+          <div class="couleurs">
+            <label class="pastille" title="Couleur du code"><input id="encre" type="color" value="#111111"><span>Code</span></label>
+            <label class="pastille" title="Couleur du fond"><input id="fond" type="color" value="#ffffff"><span>Fond</span></label>
+          </div>
+        </div>
+        <label class="case haut"><input id="transparent" type="checkbox"><span>Fond transparent</span></label>
+        <div class="champ">
+          <span class="etiquette">Image au centre</span>
+          <div class="logo">
+            <button class="btn petit" id="logo-choisir" type="button">Choisir…</button>
+            <button class="btn petit" id="logo-retirer" type="button" hidden>Retirer</button>
+            <input id="logo-fichier" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <label class="champ">
+          <span class="etiquette">Taille du PNG</span>
+          <select id="taille">
+            <option value="256">256 px</option>
+            <option value="512">512 px</option>
+            <option value="1024" selected>1024 px</option>
+            <option value="2048">2048 px</option>
+            <option value="4096">4096 px</option>
+          </select>
+        </label>
+      </div>
+    </details>
+  </section>
+
+  <section class="apercu" aria-label="Aperçu">
+    <div class="scene" id="scene"></div>
+    <div class="infos">
+      <span id="infos">—</span>
+      <span class="jauge" aria-hidden="true"><i id="jauge"></i></span>
+    </div>
+    <p class="alerte" id="alerte" role="status"></p>
+    <div class="actions">
+      <button class="btn principal" id="png" type="button">Enregistrer en PNG</button>
+      <button class="btn" id="svg" type="button">SVG</button>
+      <button class="btn" id="copier" type="button">Copier l'image</button>
+    </div>
+  </section>
+
+  <footer><span>Local · Gratuit · Sans compte</span><span id="message">Ctrl+S enregistre le PNG</span></footer>
+</main>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

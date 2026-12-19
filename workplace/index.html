@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="">
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workplace.css">
+<script>document.documentElement.dataset.vue = localStorage.getItem('mes-outils:vue') === 'fonction' ? 'fonction' : 'tout';</script>
+</head>
+<body>
+<main class="home">
+  <header class="entete">
+    <h1>Mes outils<span class="dot">.</span></h1>
+    <div class="recherche" role="search">
+      <svg class="loupe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+      <label class="vh" for="cherche">Rechercher un outil</label>
+      <input id="cherche" type="search" placeholder="Que voulez-vous faire ? Ex. : réduire une photo" autocomplete="off" spellcheck="false">
+      <button class="effacer" id="effacer" type="button" hidden>Effacer</button>
+    </div>
+    <div class="vue" role="group" aria-label="Affichage des outils">
+      <span>Affichage</span>
+      <button type="button" data-vue="tout">Tout</button>
+      <button type="button" data-vue="fonction">Par fonction</button>
+    </div>
+  </header>
+  <p class="aide" id="aide" aria-live="polite">Cliquez sur un outil pour l'ouvrir. En haut de chaque outil, le bouton <b>← Mes outils</b> vous ramène ici.</p>
+
+  <nav class="grille" aria-label="Outils">
+    <h2 class="col-titre col-creer"><span>Créer</span><small>Monter, retoucher, composer</small></h2>
+    <h2 class="col-titre col-transformer"><span>Transformer</span><small>Alléger, convertir, partager</small></h2>
+
+    <!-- La grande case : retoucher -->
+
+    <button class="tuile xl t-ret" data-app="retouche" data-url="outils/atelier.html" type="button"
+      data-mots="retouche retoucher detourer detourage fond arriere plan arriere-plan ia enlever supprimer effacer recadrer rogner luminosite contraste texte collage montage photo photos image filtre atelier">
+      <span class="art" aria-hidden="true">
+        <svg viewBox="20 20 160 160">
+          <defs><pattern id="ck" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d9d6cf"/><rect x="10" y="10" width="10" height="10" fill="#d9d6cf"/></pattern></defs>
+          <rect class="damier" x="30" y="30" width="140" height="140" fill="url(#ck)"/>
+          <path class="sujet" d="M52 150 L52 104 L88 62 L112 92 L128 78 L148 104 L148 150 Z"/>
+          <rect class="sel" x="44" y="54" width="112" height="104" fill="none" stroke-dasharray="5 4"/>
+          <g class="poignees"><rect x="40" y="50" width="8" height="8"/><rect x="152" y="50" width="8" height="8"/><rect x="40" y="154" width="8" height="8"/><rect x="152" y="154" width="8" height="8"/></g>
+        </svg>
+      </span>
+      <span class="texte"><span class="sur">Image</span><span class="nom">Retouche &amp; détourage</span><span class="desc">Retoucher une photo, enlever le fond, faire un collage.</span></span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </button>
+
+    <!-- Taille 3 : un seul outil, trois actions -->
+    <div class="groupe-fichiers" role="group" aria-labelledby="gf-titre">
+      <p class="gf-titre" id="gf-titre">Fichiers &amp; PDF <small>· un seul outil, trois actions</small></p>
+      <div class="gf-actions">
+        <button class="tuile m t-comp" data-app="compresser" data-url="outils/fichiers.html#compresser" type="button"
+          data-mots="compresser reduire alleger poids taille lourd trop lourd mail email envoyer optimiser mo ko image photo photos pdf audio son mp3 wav flac musique podcast voix chanson">
+          <span class="art" aria-hidden="true">
+            <svg viewBox="20 20 160 160">
+              <g class="feuille"><path class="corps" d="M64 40h52l20 20v96H64z"/><path class="pli" d="M116 40v20h20z"/><path d="M78 84h44M78 98h44M78 112h44M78 126h28"/></g>
+              <path class="fl fl-g" d="M26 98h24M42 90l8 8-8 8"/>
+              <path class="fl fl-d" d="M174 98h-24M158 90l-8 8 8 8"/>
+            </svg>
+          </span>
+          <span class="texte"><span class="nom">Compresser</span><span class="desc">Alléger une image, un PDF ou un MP3 trop lourd.</span></span>
+          <span class="fleche" aria-hidden="true">→</span>
+        </button>
+        <button class="tuile m t-conv" data-app="convertir" data-url="outils/fichiers.html#convertir" type="button"
+          data-mots="convertir format jpg jpeg png webp heic iphone redimensionner dimensions taille agrandir pivoter orientation favicon icone image photo">
+          <span class="art" aria-hidden="true">
+            <svg viewBox="20 20 160 160">
+              <g class="carte c1"><rect class="fd" x="36" y="40" width="80" height="100"/><path class="bande" d="M36 40h80v22H36z"/></g>
+              <g class="carte c2"><rect class="fd" x="84" y="64" width="80" height="100"/><path class="bande acc" d="M84 64h80v22H84z"/></g>
+            </svg>
+          </span>
+          <span class="texte"><span class="nom">Convertir</span><span class="desc">Changer le format ou la taille d'une image.</span></span>
+          <span class="fleche" aria-hidden="true">→</span>
+        </button>
+        <button class="tuile m t-pdf" data-app="pdf" data-url="outils/fichiers.html#pdf" type="button"
+          data-mots="pdf fusionner assembler combiner joindre regrouper separer decouper extraire pages page pivoter tourner metadonnees">
+          <span class="art" aria-hidden="true">
+            <svg viewBox="20 20 160 160">
+              <g class="p p1"><rect x="64" y="42" width="72" height="96"/><path d="M76 62h48M76 74h36M76 86h44"/></g>
+              <g class="p p2"><rect x="64" y="42" width="72" height="96"/><path d="M76 62h48M76 74h36M76 86h44"/></g>
+              <g class="p p3"><rect class="acc" x="64" y="42" width="72" height="96"/><path d="M76 62h48M76 74h36M76 86h44"/></g>
+            </svg>
+          </span>
+          <span class="texte"><span class="nom">PDF</span><span class="desc">Fusionner, séparer ou pivoter des pages.</span></span>
+          <span class="fleche" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Taille 4 : de temps en temps -->
+    <button class="tuile s t-nuance" data-app="nuancier" data-url="nuancier/" type="button"
+      data-mots="couleur couleurs palette palettes hex rgb cmjn cmyk code pantone nuancier nuance harmonie pipette teinte">
+      <span class="art" aria-hidden="true">
+        <svg viewBox="20 20 160 160">
+          <g class="lame l1"><rect class="corps" x="50" y="34" width="32" height="144"/><rect class="pastille" x="55" y="39" width="22" height="58" fill="#111"/></g>
+          <g class="lame l2"><rect class="corps" x="50" y="34" width="32" height="144"/><rect class="pastille" x="55" y="39" width="22" height="58" fill="#ffd400"/></g>
+          <g class="lame l3"><rect class="corps" x="50" y="34" width="32" height="144"/><rect class="pastille" x="55" y="39" width="22" height="58" fill="#ff4b1f"/></g>
+          <g class="lame l4"><rect class="corps" x="50" y="34" width="32" height="144"/><rect class="pastille" x="55" y="39" width="22" height="58" fill="#1f3bff"/></g>
+          <g class="lame l5"><rect class="corps" x="50" y="34" width="32" height="144"/><rect class="pastille vive" x="55" y="39" width="22" height="58"/></g>
+        </svg>
+      </span>
+      <span class="texte"><span class="nom">Nuancier</span><span class="desc">Codes couleur et palettes.</span></span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </button>
+
+    <button class="tuile s t-qr" data-app="qr" data-url="codes-qr/" type="button"
+      data-mots="qr qrcode code codes flashcode wifi wi-fi lien adresse site carte visite contact vcard sms telephone partager">
+      <span class="art" aria-hidden="true">
+        <svg viewBox="20 20 160 160">
+          <path class="mods" transform="translate(37 37) scale(6)" d="M0 0h7v1h-7zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h4v1h-4zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM9 7h2v1h-2zM12 7h1v1h-1zM2 8h1v1h-1zM5 8h4v1h-4zM10 8h4v1h-4zM15 8h5v1h-5zM0 9h2v1h-2zM3 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM18 9h1v1h-1zM0 10h5v1h-5zM6 10h3v1h-3zM12 10h6v1h-6zM0 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM8 11h2v1h-2zM11 11h2v1h-2zM14 11h2v1h-2zM20 11h1v1h-1zM5 12h2v1h-2zM8 12h4v1h-4zM17 12h1v1h-1zM8 13h2v1h-2zM12 13h3v1h-3zM19 13h2v1h-2zM0 14h7v1h-7zM8 14h1v1h-1zM10 14h4v1h-4zM18 14h3v1h-3zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM14 15h3v1h-3zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h2v1h-2zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM9 17h1v1h-1zM13 17h3v1h-3zM17 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM18 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM0 20h7v1h-7zM9 20h3v1h-3zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h2v1h-2z"/>
+        </svg>
+      </span>
+      <span class="texte"><span class="nom">Codes QR</span><span class="desc">Lien, Wi-Fi ou contact.</span></span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </button>
+  </nav>
+
+  <footer><span>Tout se passe dans votre navigateur · Sans compte · Aucun fichier envoyé</span><span id="message" role="status">6 outils</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

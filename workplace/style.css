@@ -1,0 +1,231 @@
+:root{--paper:#f3f1ec;--champ:#fbfaf7;--ink:#111;--mute:#66635c;--line:#111;--signal:#ff4b1f;
+  --ui:"Bahnschrift","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.home{height:100%;max-width:1260px;margin:0 auto;padding:clamp(14px,3.4vh,34px) 28px clamp(12px,2.2vh,20px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+
+/* En-tête : titre, recherche, choix de l'affichage */
+.entete{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,40px)}
+h1{margin:0;font-size:clamp(34px,6.2vh,54px);line-height:1;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.dot{color:var(--signal)}
+
+.recherche{position:relative;max-width:640px;width:100%;justify-self:center}
+.loupe{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--ink);stroke-width:1.8;pointer-events:none}
+#cherche{width:100%;height:clamp(46px,6.4vh,54px);padding:0 96px 0 48px;font:17px/1 var(--ui);color:var(--ink);background:var(--champ);border:1.5px solid var(--ink);outline:none;transition:box-shadow .2s}
+#cherche::placeholder{color:#8a867d}
+#cherche::-webkit-search-cancel-button{display:none}
+#cherche:hover{box-shadow:inset 0 -3px 0 #d9d6cf}
+#cherche:focus{box-shadow:inset 0 -3px 0 var(--signal)}
+.effacer{all:unset;position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:8px 10px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.effacer:hover,.effacer:focus-visible{color:var(--ink);box-shadow:inset 0 -2px 0 var(--signal)}
+.effacer[hidden]{display:none}
+
+.vue{display:flex;align-items:center;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.vue span{color:var(--mute);margin-right:12px}
+.vue button{all:unset;cursor:pointer;padding:9px 12px;border:1px solid var(--ink);transition:background .2s,color .2s,box-shadow .2s}
+.vue button+button{margin-left:-1px}
+.vue button[aria-pressed=true]{background:var(--ink);color:var(--paper);cursor:default}
+.vue button[aria-pressed=false]:hover{box-shadow:inset 0 -3px 0 var(--signal)}
+.vue button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.aide{margin:clamp(8px,1.4vh,14px) 0 clamp(10px,1.8vh,16px);min-height:1.5em;font-size:15px;color:var(--mute)}
+.aide b{color:var(--ink);font-weight:600}
+.aide.vide{color:#9a3412}
+
+/* Grille : cases séparées par un filet d'encre */
+.grille{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);min-height:0}
+
+/* Affichage « Tout » : la taille suit l'importance de l'outil */
+[data-vue=tout] .grille{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.42fr) minmax(0,.42fr)}
+[data-vue=tout] .t-doc{grid-column:1/5;grid-row:1/3}
+[data-vue=tout] .t-stock{grid-column:5/9;grid-row:1/3}
+[data-vue=tout] .t-frame{grid-column:9/13;grid-row:1}
+[data-vue=tout] .t-ret{grid-column:9/13;grid-row:2}
+[data-vue=tout] .groupe-fichiers{grid-column:1/10;grid-row:3/5}
+[data-vue=tout] .t-nuance{grid-column:10/13;grid-row:3}
+[data-vue=tout] .t-qr{grid-column:10/13;grid-row:4}
+
+/* Affichage « Par fonction » : trois colonnes, même hiérarchie de tailles */
+.col-titre{display:none;flex-direction:column;gap:5px;margin:0;padding:clamp(10px,1.6vh,14px) 18px;background:var(--paper)}
+.col-titre span{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.col-titre small{font:500 11.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+[data-vue=fonction] .col-titre{display:flex}
+[data-vue=fonction] .grille{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(20,minmax(0,1fr))}
+.col-ranger{grid-column:1;grid-row:1}.col-creer{grid-column:2;grid-row:1}.col-transformer{grid-column:3;grid-row:1}
+[data-vue=fonction] .t-doc{grid-column:1;grid-row:2/12}
+[data-vue=fonction] .t-stock{grid-column:1;grid-row:12/22}
+[data-vue=fonction] .t-frame{grid-column:2;grid-row:2/10}
+[data-vue=fonction] .t-ret{grid-column:2;grid-row:10/18}
+[data-vue=fonction] .t-nuance{grid-column:2;grid-row:18/22}
+[data-vue=fonction] .groupe-fichiers{grid-column:3;grid-row:2/18}
+[data-vue=fonction] .t-qr{grid-column:3;grid-row:18/22}
+
+/* Tuiles */
+.tuile{all:unset;box-sizing:border-box;position:relative;display:flex;min-width:0;min-height:0;overflow:hidden;cursor:pointer;
+  --c:#111;--on:#fff;--fond:var(--paper);background:var(--fond);color:var(--ink);transition:background .25s,color .25s,opacity .3s,filter .3s}
+.t-doc{--c:#1f3bff;--on:#fff}
+.t-stock{--c:#ffd400;--on:#111}
+.t-frame{--c:#ff4b1f;--on:#111}
+.t-ret{--c:#7b3cff;--on:#fff}
+.t-comp{--c:#00a6cf;--on:#111}
+.t-conv{--c:#ff6eb4;--on:#111}
+.t-pdf{--c:#a3183f;--on:#fff}
+.t-nuance{--c:#14b86a;--on:#111}
+.t-qr{--c:#111;--on:#f3f1ec}
+.tuile:hover,.tuile.ouvre{--fond:var(--c);color:var(--on)}
+.tuile:focus-visible{outline:3px solid currentColor;outline-offset:-8px}
+
+.texte{display:flex;flex-direction:column;min-width:0}
+.sur{margin-bottom:10px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .25s}
+.nom{font-weight:700;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+.desc{margin-top:6px;line-height:1.4;color:var(--mute);max-width:38ch;transition:color .25s}
+.tuile:hover .sur,.tuile:hover .desc,.tuile.ouvre .sur,.tuile.ouvre .desc{color:inherit}
+.fleche{position:absolute;top:18px;right:20px;font-size:22px;line-height:1;transition:transform .25s}
+.tuile:hover .fleche{transform:translateX(5px)}
+
+.art{display:flex;align-items:center;justify-content:center;min-height:0}
+.art svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:var(--trait);stroke-linejoin:miter}
+.art svg *{vector-effect:non-scaling-stroke;transition:fill .25s,stroke .25s,opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+
+/* 1 · très grande : illustration en grand, texte dessous */
+.xl{--trait:2;flex-direction:column;padding:22px 24px 24px}
+.xl .art{flex:1;margin:clamp(26px,4vh,40px) 0 clamp(12px,2vh,20px)}
+.xl .sur{position:absolute;top:22px;left:24px;margin:0}
+.xl .nom{font-size:clamp(26px,3.9vh,34px)}
+.xl .desc{font-size:15.5px}
+
+/* 2 · grande : illustration à gauche */
+.l{--trait:1.75;flex-direction:row;align-items:center;gap:clamp(14px,2vw,26px);padding:18px 56px 18px 22px}
+.l .art{flex:none;height:min(100%,clamp(84px,11vw,150px));aspect-ratio:1}
+.l .nom{font-size:clamp(19px,3vh,26px)}
+.l .desc{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 3 · moyenne : icône et deux lignes */
+.m{--trait:1.5;flex-direction:row;align-items:center;gap:16px;padding:12px 46px 12px 18px}
+.m .art{flex:none;width:clamp(42px,6.6vh,58px);aspect-ratio:1}
+.m .nom{font-size:clamp(16px,2.3vh,19px)}
+.m .desc{margin-top:4px;font-size:13.5px}
+
+/* 4 · petite : une ligne */
+.s{--trait:1.4;flex-direction:row;align-items:center;gap:14px;padding:8px 42px 8px 18px}
+.s .art{flex:none;width:clamp(26px,4vh,32px);aspect-ratio:1}
+.s .nom{font-size:16px}
+.s .desc{margin-top:2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .fleche,.s .fleche{top:50%;right:18px;font-size:18px;transform:translateY(-50%)}
+.m:hover .fleche,.s:hover .fleche{transform:translate(4px,-50%)}
+
+/* Fichiers & PDF : un bloc, trois actions séparées par un filet clair */
+.groupe-fichiers{display:flex;flex-direction:column;min-height:0;background:var(--paper);transition:opacity .3s}
+.gf-titre{margin:0;padding:12px 18px 2px;font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.gf-titre small{font-size:11.5px;letter-spacing:.03em;text-transform:none;color:var(--mute)}
+.gf-actions{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gf-actions .tuile+.tuile{box-shadow:inset 1px 0 0 rgba(17,17,17,.2)}
+[data-vue=fonction] .gf-actions{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+[data-vue=fonction] .gf-actions .tuile+.tuile{box-shadow:inset 0 1px 0 rgba(17,17,17,.2)}
+
+/* Recherche : ce qui ne correspond pas s'efface, rien ne bouge */
+.tuile>*{transition:opacity .3s,filter .3s}
+.recherche-active .tuile.estompe>*{opacity:.2}
+.recherche-active .tuile.estompe .art{filter:grayscale(1)}
+.recherche-active .groupe-fichiers.estompe .gf-titre{opacity:.3}
+.tuile.premier::after{content:"Entrée ↵";position:absolute;right:14px;bottom:12px;padding:5px 7px;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+.m.premier::after,.s.premier::after{bottom:auto;top:8px;right:44px}
+
+/* Ouverture en cours : une barre de chargement en bas de la case */
+.tuile.ouvre{cursor:progress}
+.tuile.ouvre::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;transform-origin:left;animation:charge 1.1s ease-in-out infinite}
+@keyframes charge{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Documents : les feuilles en vrac se rangent dans le dossier */
+.t-doc .f{transform-origin:100px 120px}
+.t-doc .f rect{fill:var(--fond)}
+.t-doc .f rect.acc{fill:var(--c)}
+.t-doc .f1{transform:rotate(-11deg) translate(-12px,6px)}
+.t-doc .f2{transform:rotate(7deg) translate(8px,2px)}
+.t-doc .f3{transform:rotate(-2deg) translate(0,-6px)}
+.t-doc .dos{fill:var(--fond)}
+.t-doc:hover .f{transform:translate(0,34px)}
+.t-doc:hover .f2{transition-delay:.05s}.t-doc:hover .f3{transition-delay:.1s}
+.t-doc:hover .f rect.acc{fill:var(--on)}
+.t-doc:hover .f3 path{stroke:var(--c)}
+
+/* klemStocks : une vignette s'ouvre en grand */
+.t-stock .vig rect{fill:var(--fond)}
+.t-stock .pleines rect{stroke:none}
+.t-stock .pleines rect:first-child{fill:var(--c)}
+.t-stock .pleines rect:last-child{fill:currentColor}
+.t-stock .photo{transform-origin:100px 100px}
+.t-stock .cadre{fill:var(--fond)}
+.t-stock .mont,.t-stock .soleil{fill:currentColor;stroke:none}
+.t-stock:hover .photo{transform:scale(2.5)}
+.t-stock:hover .cadre{fill:var(--paper)}
+.t-stock:hover .vig,.t-stock:hover .pleines{opacity:.5}
+.t-stock:hover .pleines rect:first-child{fill:var(--paper)}
+
+/* Frame Studio : la tête de lecture parcourt la timeline */
+.t-frame .ecran,.t-frame .clip{fill:var(--fond)}
+.t-frame .lecture,.t-frame .clip.acc{fill:var(--c)}
+.t-frame .tete rect{fill:currentColor;stroke:none}
+.t-frame .tete{transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+.t-frame:hover .tete{transform:translateX(94px)}
+.t-frame:hover .lecture,.t-frame:hover .clip.acc{fill:currentColor}
+
+/* Retouche & détourage : damier et sujet détouré */
+.t-ret pattern rect,.t-ret .damier{stroke:none}
+.t-ret .sujet{fill:currentColor;stroke:none}
+.t-ret .poignees rect{fill:var(--fond)}
+.t-ret:hover .sujet{transform:translate(0,-6px)}
+.t-ret:hover .damier{opacity:.3}
+.t-ret:hover .poignees rect{fill:currentColor}
+
+/* Compresser : la feuille rétrécit entre les deux flèches */
+.t-comp .corps{fill:var(--fond)}
+.t-comp .pli{fill:var(--c)}
+.t-comp .feuille{transform-origin:100px 98px}
+.t-comp:hover .feuille{transform:scale(.66)}
+.t-comp:hover .fl-g{transform:translateX(14px)}
+.t-comp:hover .fl-d{transform:translateX(-14px)}
+.t-comp:hover .pli{fill:currentColor}
+
+/* Convertir : les deux fichiers échangent leur place */
+.t-conv .fd,.t-conv .bande{fill:var(--fond)}
+.t-conv .bande.acc{fill:var(--c)}
+.t-conv:hover .c1{transform:translate(48px,24px)}
+.t-conv:hover .c2{transform:translate(-48px,-24px)}
+.t-conv:hover .bande.acc{fill:currentColor}
+
+/* PDF : les pages en éventail s'assemblent */
+.t-pdf .p{transform-origin:100px 90px}
+.t-pdf .p rect{fill:var(--fond)}
+.t-pdf .p rect.acc{fill:var(--c)}
+.t-pdf .p3 path{stroke:var(--on)}
+.t-pdf .p1{transform:translate(-34px,10px) rotate(-10deg)}
+.t-pdf .p3{transform:translate(34px,10px) rotate(10deg)}
+.t-pdf:hover .p1{transform:translate(-8px,-8px)}
+.t-pdf:hover .p2{transform:translate(-4px,-4px)}
+.t-pdf:hover .p3{transform:none}
+.t-pdf:hover .p rect.acc{fill:var(--paper)}
+.t-pdf:hover .p3 path{stroke:var(--c)}
+
+/* Nuancier : éventail de lames qui s'ouvre */
+.t-nuance .lame{transform-origin:66px 164px}
+.t-nuance .corps{fill:var(--paper)}
+.t-nuance .vive{fill:var(--c)}
+.t-nuance .l1{transform:rotate(32deg)}.t-nuance .l2{transform:rotate(24deg)}.t-nuance .l3{transform:rotate(16deg)}.t-nuance .l4{transform:rotate(8deg)}
+.t-nuance:hover .l1{transform:rotate(72deg)}.t-nuance:hover .l2{transform:rotate(54deg)}.t-nuance:hover .l3{transform:rotate(36deg)}.t-nuance:hover .l4{transform:rotate(18deg)}
+.t-nuance:hover .vive{fill:currentColor}
+
+/* Codes QR : un vrai code */
+.t-qr .mods{fill:currentColor;stroke:none}
+
+footer{display:flex;justify-content:space-between;gap:20px;margin-top:clamp(8px,1.8vh,16px);font:12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#message.erreur{color:#b3261e;text-transform:none;letter-spacing:.02em;font-size:13px}
+
+@media(max-width:1000px){
+  .entete{grid-template-columns:1fr auto}
+  .recherche{grid-column:1/-1;grid-row:2;max-width:none}
+}
+@media(max-height:700px){.s .desc{display:none}.xl .desc,.l .desc{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.art svg *,.t-frame .tete,.tuile.ouvre::before{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}
