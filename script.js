@@ -81,42 +81,6 @@ const projectDetails = {
 			linkLabel: "View prototype on Figma"
 		}
 	},
-	"08": {
-		title: "Boîte à outils",
-		layout: "outils",
-		tags: "Outils / navigateur / vie privée",
-		description: "Des outils pour les images, les PDF et les couleurs, qui tournent dans votre navigateur. Aucun fichier envoyé, aucun compte, rien à payer.",
-		role: "Besoin · conception · interface",
-		focus: "Vie privée · indépendance · gratuité",
-		year: "2026",
-		ai: "Codés avec Claude Code, un agent d’IA, à partir de mes besoins et de mes retours.",
-		link: "workplace/",
-		linkLabel: "Ouvrir la boîte à outils",
-		repoLink: "https://github.com/Clem232/Clem232.github.io/tree/main/workplace",
-		content: [
-			{ type: "p", fr: "Compresser un PDF, enlever le fond d’une photo, convertir une image : pour ces petites tâches, on passe souvent par des sites comme iLovePDF. Vos fichiers partent alors sur leurs serveurs, et vous ne savez pas vraiment ce qu’ils en font. Il faut souvent aussi créer un compte, ou payer au-delà de quelques essais.", en: "Compressing a PDF, removing a photo’s background, converting an image: for these small tasks, we often go through sites like iLovePDF. Your files then go to their servers, and you don’t really know what happens to them. Often you also have to create an account, or pay after a few tries." },
-			{ type: "p", fr: "J’ai fait ces outils pour ne plus en avoir besoin. Ils sont écrits en simple code web, HTML, CSS et JavaScript : tout se calcule dans votre navigateur, rien ne quitte votre ordinateur.", en: "I made these tools so I would no longer need them. They are written in plain web code, HTML, CSS and JavaScript: everything is computed in your browser, nothing leaves your computer." },
-			{ type: "tools", items: [
-				{ name: "Retouche & détourage", nameEn: "Photo editing & cutout", href: "workplace/outils/atelier.html", fr: "Enlever le fond d’une photo par IA, retoucher, recadrer, faire un collage.", en: "Remove a photo’s background with AI, retouch, crop, make a collage.", instead: "remove.bg", insteadEn: "remove.bg" },
-				{ name: "Compresser", nameEn: "Compress", href: "workplace/outils/fichiers.html#compresser", fr: "Alléger une image, un PDF ou un MP3.", en: "Make an image, a PDF or an MP3 lighter.", instead: "iLovePDF, TinyPNG", insteadEn: "iLovePDF, TinyPNG" },
-				{ name: "Convertir", nameEn: "Convert", href: "workplace/outils/fichiers.html#convertir", fr: "Changer le format ou la taille d’une image.", en: "Change an image’s format or size.", instead: "Convertio, CloudConvert", insteadEn: "Convertio, CloudConvert" },
-				{ name: "PDF", nameEn: "PDF", href: "workplace/outils/fichiers.html#pdf", fr: "Fusionner, séparer, extraire ou pivoter des pages.", en: "Merge, split, extract or rotate pages.", instead: "iLovePDF, Smallpdf", insteadEn: "iLovePDF, Smallpdf" },
-				{ name: "Nuancier", nameEn: "Color picker", href: "workplace/nuancier/", fr: "Lire les couleurs d’une image, les convertir, composer des palettes.", en: "Read the colors of an image, convert them, build palettes.", instead: "Coolors, Adobe Color", insteadEn: "Coolors, Adobe Color" },
-				{ name: "Codes QR", nameEn: "QR codes", href: "workplace/codes-qr/", fr: "Créer un code pour un lien, un Wi-Fi ou un contact, sans date d’expiration.", en: "Create a code for a link, a Wi-Fi network or a contact, with no expiry date.", instead: "générateurs de QR codes en ligne", insteadEn: "online QR code generators" }
-			] },
-			{ type: "img", src: "assets/img/outils-detourage.jpg", alt: "L’outil de retouche : une photo de mode dont le fond a été retiré par l’IA, sur un damier de transparence", altEn: "The editing tool: a fashion photo whose background was removed by the AI, on a transparency checkerboard", caption: "Le détourage par IA, calculé sur votre ordinateur", captionEn: "AI cutout, computed on your computer" },
-			{ type: "note", title: "Ne plus dépendre", titleEn: "Depending on no one", fr: "Vous n’avez pas besoin d’une grande entreprise pour ces tâches. Vous pouvez coder ces outils vous-même, ou trouver en ligne des centaines d’outils libres qui font la même chose, sans rien payer. Moins nous dépendons de quelques grandes plateformes, plus nous gardons la main sur nos fichiers et nos choix.", en: "You don’t need a big company for these tasks. You can code these tools yourself, or find hundreds of free and open tools online that do the same thing, without paying anything. The less we depend on a few big platforms, the more control we keep over our files and our choices." },
-		],
-		en: {
-			title: "Toolbox",
-			tags: "Tools / browser / privacy",
-			description: "Tools for images, PDFs and colors that run in your browser. No file uploaded, no account, nothing to pay.",
-			role: "Need · design · interface",
-			focus: "Privacy · independence · free of charge",
-			ai: "Coded with Claude Code, an AI agent, from my needs and feedback.",
-			linkLabel: "Open the toolbox"
-		}
-	},
 	"05": {
 		title: "Lumi",
 		tags: "VueJS / API Node / couleur",
@@ -236,7 +200,7 @@ const deckSlides = [
 
 const detailPage = document.querySelector(".project-page");
 // Ordre de présentation, le même que sur l'accueil.
-const projectKeys = ["07", "06", "05", "02", "08", "03", "01"];
+const projectKeys = ["07", "06", "05", "02", "03", "01"];
 const requestedProject = new URLSearchParams(window.location.search).get("project");
 const selectedKey = detailPage ? (projectDetails[requestedProject] ? requestedProject : projectKeys[0]) : null;
 const selectedProject = selectedKey ? projectDetails[selectedKey] : null;
@@ -293,7 +257,6 @@ function renderBlock(block) {
 	const english = currentLanguage === "en";
 	if (block.type === "p") return `<p>${english ? block.en : block.fr}</p>`;
 	if (block.type === "h") return `<h2 class="case-step">${english ? block.en : block.fr}</h2>`;
-	if (block.type === "tools") return `<div class="tool-list">${block.items.map((item) => `<a class="tool" href="${item.href}" target="_blank" rel="noopener noreferrer"><strong>${english ? item.nameEn : item.name}</strong><span>${english ? item.en : item.fr}</span><em>${english ? "Instead of" : "À la place de"} ${english ? item.insteadEn : item.instead}</em></a>`).join("")}</div>`;
 	if (block.type === "note") return `<aside class="case-note"><h2>${english ? block.titleEn : block.title}</h2><p>${english ? block.en : block.fr}</p></aside>`;
 	if (block.type === "img") {
 		const alt = english ? block.altEn : block.alt;
@@ -331,7 +294,6 @@ function renderProject() {
 		: `Projet ${position + 1} sur ${projectKeys.length}`;
 	detailPage.querySelector("[data-detail-back]").href = `index.html?projet=${selectedKey}`;
 	detailPage.querySelector("[data-detail-title]").textContent = project.title;
-	detailPage.dataset.layout = selectedProject.layout || "";
 	detailPage.querySelector("[data-detail-role]").textContent = inWords(project.role);
 	detailPage.querySelector("[data-detail-focus]").textContent = inWords(project.focus);
 	detailPage.querySelector("[data-detail-year]").textContent = selectedProject.year;
@@ -416,6 +378,11 @@ function setLanguage(language, announce = true) {
 		const project = french ? selectedProject : selectedProject.en;
 		document.title = `${project.title}, Klement Rrotaj`;
 		if (description) description.content = project.description;
+	} else if (document.body.classList.contains("outils-page")) {
+		document.title = french ? "Boîte à outils, Klement Rrotaj" : "Toolbox, Klement Rrotaj";
+		if (description) description.content = french
+			? "Des outils pour les images, les PDF et les couleurs, qui tournent dans le navigateur, sans envoyer vos fichiers."
+			: "Tools for images, PDFs and colors that run in the browser, without uploading your files.";
 	} else if (deckViewer) {
 		document.title = french ? "Présentation, Klement Rrotaj" : "Presentation, Klement Rrotaj";
 		if (description) description.content = french
@@ -528,8 +495,6 @@ setTheme(darkTheme, false);
 setLanguage(currentLanguage, false);
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Les navigateurs récents enchaînent les pages eux-mêmes (@view-transition dans la feuille de style).
-const nativePageTransitions = "onpagereveal" in window;
 
 // Les pages se posent comme des feuilles : chaque bloc monte quand il entre à l'écran.
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
@@ -552,18 +517,15 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
 	document.addEventListener("portfolio:rendered", () => watch(true));
 }
 
+// Changer de page : la feuille de l'écran de chargement revient couvrir la page (loader.js).
 document.addEventListener("click", (event) => {
-	if (prefersReducedMotion || nativePageTransitions || event.defaultPrevented || event.button !== 0) return;
+	if (!window.portfolioLoader || event.defaultPrevented || event.button !== 0) return;
 	if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 	const link = event.target.closest("a[href]");
 	if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
 	const url = link.getAttribute("href");
 	if (!url || url.startsWith("#") || url.startsWith("mailto:") || url.startsWith("tel:") || /^[a-z]+:\/\//i.test(url)) return;
 	event.preventDefault();
-	document.body.classList.add("page-fade-out");
-	window.setTimeout(() => { window.location.href = url; }, 150);
+	window.portfolioLoader.cover(url);
 });
 
-window.addEventListener("pageshow", (event) => {
-	if (event.persisted) document.body.classList.remove("page-fade-out");
-});

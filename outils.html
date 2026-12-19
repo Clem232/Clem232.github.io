@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Des outils pour les images, les PDF et les couleurs, qui tournent dans le navigateur, sans envoyer vos fichiers.">
+	<meta name="theme-color" content="#c3c7bf">
+	<title>Boîte à outils, Klement Rrotaj</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+	<script>
+		(function () {
+			var root = document.documentElement;
+			try {
+				if (localStorage.getItem("portfolio-theme") === "dark") root.classList.add("dark-theme");
+				if (localStorage.getItem("portfolio-large-text") === "true") root.classList.add("large-text");
+			} catch (error) {}
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("has-loader");
+		})();
+	</script>
+	<link rel="stylesheet" href="portfolio.css?v=11">
+	<script src="script.js?v=15" defer></script>
+</head>
+<body class="outils-page">
+	<div class="loader" aria-hidden="true"></div>
+	<script src="loader.js?v=1"></script>
+	<header class="page-head">
+		<a href="index.html?projet=outils" data-fr="Retour aux projets" data-en="Back to projects">Retour aux projets</a>
+		<div class="reading-tools">
+			<button id="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button>
+			<button id="font-size-toggle" type="button" aria-label="Augmenter la taille du texte" aria-pressed="false">A+</button>
+			<button id="theme-toggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false">Sombre</button>
+		</div>
+	</header>
+
+	<main class="outils" id="main-content">
+		<header class="outils-head">
+			<h1 class="outils-title" data-fr="Boîte à outils" data-en="Toolbox">Boîte à outils</h1>
+			<p class="outils-lede" data-fr="Six outils pour les images, les PDF et les couleurs. Ils tournent dans votre navigateur : aucun fichier envoyé, aucun compte, rien à payer." data-en="Six tools for images, PDFs and colors. They run in your browser: no file uploaded, no account, nothing to pay.">Six outils pour les images, les PDF et les couleurs. Ils tournent dans votre navigateur : aucun fichier envoyé, aucun compte, rien à payer.</p>
+		</header>
+
+		<div class="outils-why">
+			<section>
+				<h2 data-fr="Pourquoi" data-en="Why">Pourquoi</h2>
+				<p data-fr="Pour compresser un PDF ou détourer une photo, on passe souvent par des sites comme iLovePDF. Vos fichiers partent sur leurs serveurs, et il faut souvent créer un compte ou payer au-delà de quelques essais. J’ai fait ces outils pour ne plus en avoir besoin." data-en="To compress a PDF or cut out a photo, we often go through sites like iLovePDF. Your files go to their servers, and you often have to create an account or pay after a few tries. I made these tools so I would no longer need them.">Pour compresser un PDF ou détourer une photo, on passe souvent par des sites comme iLovePDF. Vos fichiers partent sur leurs serveurs, et il faut souvent créer un compte ou payer au-delà de quelques essais. J’ai fait ces outils pour ne plus en avoir besoin.</p>
+			</section>
+			<section>
+				<h2 data-fr="Comment" data-en="How">Comment</h2>
+				<p data-fr="En simple code web, HTML, CSS et JavaScript, écrit avec Claude Code, un agent d’IA, à partir de mes besoins. Tout se calcule sur votre ordinateur, même le détourage par IA : rien ne quitte votre navigateur." data-en="In plain web code, HTML, CSS and JavaScript, written with Claude Code, an AI agent, from my needs. Everything is computed on your computer, even the AI cutout: nothing leaves your browser.">En simple code web, HTML, CSS et JavaScript, écrit avec Claude Code, un agent d’IA, à partir de mes besoins. Tout se calcule sur votre ordinateur, même le détourage par IA : rien ne quitte votre navigateur.</p>
+			</section>
+			<section class="outils-message">
+				<h2 data-fr="Ne plus dépendre" data-en="Depending on no one">Ne plus dépendre</h2>
+				<p data-fr="Vous n’avez pas besoin d’une grande entreprise pour ces tâches. Codez ces outils vous-même, ou utilisez l’un des centaines d’outils libres et gratuits qui existent déjà. Moins nous dépendons de quelques grandes plateformes, plus nous gardons la main sur nos fichiers." data-en="You don’t need a big company for these tasks. Code these tools yourself, or use one of the hundreds of free and open tools that already exist. The less we depend on a few big platforms, the more control we keep over our files.">Vous n’avez pas besoin d’une grande entreprise pour ces tâches. Codez ces outils vous-même, ou utilisez l’un des centaines d’outils libres et gratuits qui existent déjà. Moins nous dépendons de quelques grandes plateformes, plus nous gardons la main sur nos fichiers.</p>
+			</section>
+		</div>
+
+		<nav class="outils-links" aria-label="Les outils" data-aria-fr="Les outils" data-aria-en="The tools">
+			<ul>
+				<li><a href="workplace/outils/atelier.html" target="_blank" rel="noopener noreferrer" data-fr="Retouche &amp; détourage" data-en="Photo editing &amp; cutout">Retouche &amp; détourage</a><span data-fr="à la place de remove.bg" data-en="instead of remove.bg">à la place de remove.bg</span></li>
+				<li><a href="workplace/outils/fichiers.html#compresser" target="_blank" rel="noopener noreferrer" data-fr="Compresser" data-en="Compress">Compresser</a><span data-fr="à la place de iLovePDF ou TinyPNG" data-en="instead of iLovePDF or TinyPNG">à la place de iLovePDF ou TinyPNG</span></li>
+				<li><a href="workplace/outils/fichiers.html#convertir" target="_blank" rel="noopener noreferrer" data-fr="Convertir" data-en="Convert">Convertir</a><span data-fr="à la place de Convertio" data-en="instead of Convertio">à la place de Convertio</span></li>
+				<li><a href="workplace/outils/fichiers.html#pdf" target="_blank" rel="noopener noreferrer" data-fr="PDF" data-en="PDF">PDF</a><span data-fr="à la place de iLovePDF ou Smallpdf" data-en="instead of iLovePDF or Smallpdf">à la place de iLovePDF ou Smallpdf</span></li>
+				<li><a href="workplace/nuancier/" target="_blank" rel="noopener noreferrer" data-fr="Nuancier" data-en="Color picker">Nuancier</a><span data-fr="à la place de Coolors" data-en="instead of Coolors">à la place de Coolors</span></li>
+				<li><a href="workplace/codes-qr/" target="_blank" rel="noopener noreferrer" data-fr="Codes QR" data-en="QR codes">Codes QR</a><span data-fr="sans abonnement ni date d’expiration" data-en="no subscription, no expiry date">sans abonnement ni date d’expiration</span></li>
+			</ul>
+			<p class="outils-more">
+				<a href="workplace/" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir la boîte à outils" data-en="Open the toolbox">Ouvrir la boîte à outils</a>
+				<a href="https://github.com/Clem232/Clem232.github.io/tree/main/workplace" target="_blank" rel="noopener noreferrer" data-fr="Voir le code" data-en="View the code">Voir le code</a>
+			</p>
+		</nav>
+	</main>
+
+	<footer class="site-footer" id="contact" aria-labelledby="contact-title">
+		<h2 id="contact-title" data-fr="Une opportunité de stage ? Parlons-en." data-en="An internship opportunity? Let’s talk.">Une opportunité de stage ? Parlons-en.</h2>
+		<a class="contact-mail" href="mailto:krrotaj@gmail.com">krrotaj@gmail.com</a>
+		<div class="contact-actions">
+			<button class="copy-contact" type="button" data-copy-value="krrotaj@gmail.com" data-aria-fr="Copier l’adresse e-mail" data-aria-en="Copy email address"><span class="copy-action" data-fr="Copier l’e-mail" data-en="Copy email">Copier l’e-mail</span> <span class="copy-status" role="status" aria-live="polite"></span></button>
+			<button class="copy-contact" type="button" data-copy-value="0767865132" data-aria-fr="Copier le numéro de téléphone" data-aria-en="Copy phone number"><span class="copy-action" data-fr="Copier le téléphone" data-en="Copy phone">Copier le téléphone</span> <span class="copy-status" role="status" aria-live="polite"></span></button>
+			<a href="https://www.linkedin.com/in/klement-rrotaj/?isSelfProfile=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			<a href="https://github.com/Clem232" target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="assets/CV_MASTER.pdf" target="_blank" rel="noopener noreferrer" data-fr="Mon CV" data-en="My CV">Mon CV</a>
+		</div>
+		<p class="rights" data-fr="© 2026 Klement Rrotaj. Le contenu de ce site et ses visuels sont sa propriété." data-en="© 2026 Klement Rrotaj. The content and visuals of this site are his property.">© 2026 Klement Rrotaj. Le contenu de ce site et ses visuels sont sa propriété.</p>
+	</footer>
+
+	<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie" data-aria-fr="Image agrandie" data-aria-en="Enlarged image">
+		<button class="lightbox-close" type="button" id="lightbox-close" data-fr="Fermer" data-en="Close">Fermer</button>
+		<img class="lightbox-image" id="lightbox-image" src="" alt="">
+		<p class="lightbox-caption" id="lightbox-caption"></p>
+	</div>
+</body>
+</html>

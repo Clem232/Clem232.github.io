@@ -20,6 +20,7 @@
 				if (localStorage.getItem("portfolio-theme") === "dark") root.classList.add("dark-theme");
 				if (localStorage.getItem("portfolio-large-text") === "true") root.classList.add("large-text");
 			} catch (error) {}
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("has-loader");
 			if (location.protocol === "file:") {
 				root.classList.add("is-local-file");
 				return;
@@ -29,12 +30,14 @@
 			if (!calm && (probe.getContext("webgl2") || probe.getContext("webgl"))) root.classList.add("has-folio");
 		})();
 	</script>
-	<link rel="stylesheet" href="portfolio.css?v=10">
+	<link rel="stylesheet" href="portfolio.css?v=11">
 	<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
-	<script src="script.js?v=14" defer></script>
-	<script type="module" src="folio.js?v=4" onerror="document.documentElement.classList.remove('has-folio')"></script>
+	<script src="script.js?v=15" defer></script>
+	<script type="module" src="folio.js?v=5" onerror="document.documentElement.classList.remove('has-folio'); document.dispatchEvent(new Event('portfolio:folio-ready'))"></script>
 </head>
 <body class="home">
+	<div class="loader" aria-hidden="true"></div>
+	<script src="loader.js?v=1"></script>
 	<a class="skip-link" href="#sommaire" data-fr="Aller aux projets" data-en="Skip to projects">Aller aux projets</a>
 
 	<main id="main-content">
@@ -92,11 +95,11 @@
 							<span class="entry-note" data-fr="Refonte UX/UI d’une application mobile de découverte de films, jeux et séries." data-en="UX/UI redesign of a mobile app for discovering films, games and series.">Refonte UX/UI d’une application mobile de découverte de films, jeux et séries.</span>
 							<span class="entry-meta" data-fr="Mobile, stage, 2025" data-en="Mobile, internship, 2025">Mobile, stage, 2025</span>
 						</a></li>
-						<li><a class="entry" href="project.html?project=08" data-image="assets/img/outils-accueil.jpg" data-layout="plate-inset">
-							<img class="entry-thumb" src="assets/img/outils-accueil.jpg" alt="" loading="lazy">
+						<li><a class="entry entry--text" href="outils.html" data-layout="list">
 							<span class="entry-name" data-fr="Boîte à outils" data-en="Toolbox">Boîte à outils</span>
 							<span class="entry-note" data-fr="Des outils pour les images, les PDF et les couleurs, qui tournent dans votre navigateur. Aucun fichier envoyé, rien à payer." data-en="Tools for images, PDFs and colors that run in your browser. No file uploaded, nothing to pay.">Des outils pour les images, les PDF et les couleurs, qui tournent dans votre navigateur. Aucun fichier envoyé, rien à payer.</span>
 							<span class="entry-meta" data-fr="Outils web, 2026" data-en="Web tools, 2026">Outils web, 2026</span>
+							<span class="entry-tools" hidden data-fr="Retouche &amp; détourage|Compresser|Convertir|PDF|Nuancier|Codes QR" data-en="Photo editing &amp; cutout|Compress|Convert|PDF|Color picker|QR codes"></span>
 						</a></li>
 						<li><a class="entry" href="project.html?project=03" data-image="assets/img/whoami-gameplay.jpg" data-layout="plate-top">
 							<img class="entry-thumb" src="assets/img/whoami-gameplay.jpg" alt="" loading="lazy">

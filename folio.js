@@ -54,6 +54,7 @@ if (folio && canvas && root.classList.contains("has-folio")) {
 	start().catch((error) => {
 		console.error(error);
 		root.classList.remove("has-folio");
+		document.dispatchEvent(new Event("portfolio:folio-ready"));
 	});
 }
 
@@ -65,7 +66,7 @@ async function start() {
 	const [grainImage, normalImage, images] = await Promise.all([
 		loadImage("assets/paper/grain.webp"),
 		loadImage("assets/paper/normal.webp"),
-		Promise.all(entries.map((entry) => loadImage(entry.dataset.image)))
+		Promise.all(entries.map((entry) => (entry.dataset.image ? loadImage(entry.dataset.image) : null)))
 	]);
 
 	const panels = [
@@ -233,7 +234,40 @@ async function start() {
 		return null;
 	}
 
+	// Une feuille sans image : la boîte à outils n'est pas un projet, on y lit la liste des outils.
+	function composeList(context, panel, words, language, W, H) {
+		const margin = W * 0.05;
+		const upright = W < H;
+		const name = panel.entry.querySelector(".entry-name").dataset[language];
+		const note = panel.entry.querySelector(".entry-note").dataset[language];
+		const meta = panel.entry.querySelector(".entry-meta").dataset[language];
+		const tools = panel.entry.querySelector(".entry-tools").dataset[language].split("|");
+		const body = upright ? W * 0.042 : W * 0.0265;
+		const small = upright ? W * 0.034 : W * 0.0235;
+		drawParagraph(context, meta, margin, margin + small * 0.82, W * 0.6, small, { style: "italic" });
+		const title = fitTitle(context, name, W - margin * 2, upright ? W * 0.13 : W * 0.098, 2);
+		const baseline = drawTitle(context, title, margin - 4, margin + small * 2.2 + title.size * 0.86);
+		const listWidth = upright ? W - margin * 2 : W * 0.5;
+		const row = upright ? W * 0.074 : W * 0.046;
+		const size = upright ? W * 0.05 : W * 0.031;
+		const thin = Math.max(1, W * 0.0011);
+		let top = baseline + row * 0.85;
+		const firstRow = top;
+		tools.forEach((tool, index) => {
+			context.fillRect(margin, top, listWidth, index === 0 ? thin * 2 : thin);
+			setFont(context, size, 300);
+			context.fillText(tool, margin, top + row * 0.68);
+			top += row;
+		});
+		context.fillRect(margin, top, listWidth, thin);
+		if (upright) drawParagraph(context, note, margin, top + row * 0.9, W - margin * 2, body);
+		else drawParagraph(context, note, W * 0.6, firstRow + body * 1.1, W * 0.35, body);
+		drawOpen(context, language === "en" ? "Open the tools" : "Ouvrir les outils", W - margin, H - margin, upright ? W * 0.036 : body, "right");
+		return null;
+	}
+
 	function composeProject(context, panel, words, language, W, H, colors) {
+		if (panel.layout === "list") return composeList(context, panel, words, language, W, H);
 		const margin = W * 0.05;
 		const name = panel.entry.querySelector(".entry-name").dataset[language];
 		const note = panel.entry.querySelector(".entry-note").dataset[language];
@@ -725,7 +759,8 @@ async function start() {
 		lastFrame = now;
 		let active = false;
 
-		if (intro) {
+		// Le dépliant attend que l'écran de chargement se soit levé pour s'ouvrir.
+		if (intro && !(root.classList.contains("has-loader") && !window.portfolioLoaderDone)) {
 			intro.time += delta / intro.duration;
 			const t = clamp(intro.time);
 			const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -915,7 +950,7 @@ async function start() {
 	measure();
 	// En revenant d'une page projet, on retrouve le dépliant ouvert sur ce projet.
 	const returnedFrom = new URLSearchParams(location.search).get("projet");
-	const returning = entries.findIndex((entry) => entry.getAttribute("href") === `project.html?project=${returnedFrom}`);
+	const returning = entries.findIndex((entry) => [`project.html?project=${returnedFrom}`, `${returnedFrom}.html`].includes(entry.getAttribute("href")));
 	if (returning >= 0) window.scrollTo({ top: panelScroll(returning + 1), behavior: "instant" });
 	readScroll();
 	state.focus = state.target;
@@ -936,5 +971,7 @@ async function start() {
 	}
 
 	canvas.classList.add("is-ready");
+	document.dispatchEvent(new Event("portfolio:folio-ready"));
+	document.addEventListener("portfolio:loaded", schedule);
 	schedule();
 }

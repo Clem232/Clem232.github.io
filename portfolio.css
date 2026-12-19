@@ -39,7 +39,6 @@ body {
 	transition: opacity 0.16s ease;
 }
 
-body.page-fade-out { opacity: 0; }
 body.is-loading .case { visibility: hidden; }
 
 h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; padding: 0; }
@@ -122,6 +121,7 @@ button:hover { text-decoration-thickness: 2px; }
 	padding: 1.3rem 0;
 	text-decoration: none;
 }
+.entry--text .entry-name, .entry--text .entry-note, .entry--text .entry-meta { grid-column: 2; }
 .entry-thumb { grid-area: thumb; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 .entry-name { grid-area: name; font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 300; line-height: 1.12; }
 .entry-note { grid-area: note; margin-top: 0.4rem; }
@@ -309,26 +309,39 @@ button:hover { text-decoration-thickness: 2px; }
 .case-step { grid-column: 5 / span 7; margin: clamp(2.6rem, 9vh, 5.5rem) 0 1rem; font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 300; line-height: 1.08; }
 .case-body > .case-step:first-child { margin-top: 0; }
 
-/* Boîte à outils : une liste plutôt que des planches */
-.tool-list { grid-column: 3 / -1; margin: clamp(1.6rem, 5vh, 3rem) 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); }
-.tool {
+/* Boîte à outils : une page courte, pas un projet */
+.outils { padding: clamp(1.5rem, 5vh, 3.5rem) var(--gutter) clamp(3rem, 8vh, 5rem); }
+.outils-head,
+.outils-why,
+.outils-links {
 	display: grid;
-	grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+	grid-template-columns: repeat(12, minmax(0, 1fr));
 	column-gap: var(--column-gap);
-	align-items: baseline;
-	padding: 0.9rem 0.6rem;
-	border-top: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
-	text-decoration: none;
-	transition: background-color 0.25s ease;
 }
-.tool:first-child { border-top: 2px solid currentColor; }
-.tool strong { font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 300; line-height: 1.15; }
-.tool span { line-height: 1.4; }
-.tool em { color: var(--ink-soft); font-size: 0.94rem; }
-.tool:hover { background-color: color-mix(in srgb, var(--ink) 7%, transparent); }
-.tool:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
-.project-page[data-layout="outils"] .case-note { grid-column: 3 / span 8; max-width: 46rem; }
-.project-page[data-layout="outils"] .case-note p { font-size: clamp(1.42rem, 2.5vw, 2rem); font-weight: 300; line-height: 1.26; }
+.outils-head { align-items: end; row-gap: 1.2rem; }
+.outils-title {
+	grid-column: 1 / span 7;
+	font-size: clamp(3rem, 8.4vw, 8rem);
+	font-weight: 300;
+	line-height: 0.96;
+	letter-spacing: -0.022em;
+	margin-left: -0.04em;
+	animation: title-rise 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both;
+}
+.outils-lede { grid-column: 8 / -1; max-width: 22em; font-size: clamp(1.2rem, 1.9vw, 1.6rem); font-weight: 300; line-height: 1.3; }
+.outils-why { margin-top: clamp(2.2rem, 7vh, 4.5rem); row-gap: 2rem; }
+.outils-why section { grid-column: span 4; padding-top: 0.7rem; border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.outils-why h2 { margin-bottom: 0.45rem; font-size: 1.42rem; font-weight: 700; line-height: 1.2; }
+.outils-why p { max-width: 26em; }
+.outils-why .outils-message { border-top: 2px solid currentColor; }
+.outils-why .outils-message p { font-size: 1.12rem; line-height: 1.45; }
+.outils-links { margin-top: clamp(2.2rem, 7vh, 4.5rem); }
+.outils-links ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--column-gap); list-style: none; border-top: 2px solid currentColor; }
+.outils-links li { padding-top: 0.7rem; }
+.outils-links li a { display: block; font-size: clamp(1.15rem, 1.6vw, 1.42rem); font-weight: 300; line-height: 1.2; text-decoration: none; }
+.outils-links li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+.outils-links li span { display: block; margin-top: 0.25rem; color: var(--ink-soft); font-size: 0.94rem; font-style: italic; line-height: 1.35; }
+.outils-more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: clamp(1.8rem, 5vh, 3rem); font-size: clamp(1.42rem, 2.5vw, 2rem); font-weight: 300; line-height: 1.26; }
 
 .plate { grid-column: 3 / -1; margin: clamp(1.6rem, 5vh, 3rem) 0; }
 .plate--small { grid-column: 5 / -1; }
@@ -405,12 +418,31 @@ button:hover { text-decoration-thickness: 2px; }
 }
 @keyframes text-rise { from { opacity: 0; transform: translateY(1rem); } }
 
-/* Enchaînement des pages : la feuille quitte la table, la suivante s'y pose. */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 0.24s cubic-bezier(0.4, 0, 1, 1) both sheet-lift; }
-::view-transition-new(root) { animation: 0.56s cubic-bezier(0.16, 0.8, 0.24, 1) both sheet-lay; }
-@keyframes sheet-lift { to { opacity: 0; transform: translateY(-1.4vh); } }
-@keyframes sheet-lay { from { opacity: 0; transform: translateY(2.6vh); } }
+/* Écran de chargement : une fleur à l'encre qui se dessine, puis l'aquarelle. La feuille se relève pour montrer la page. */
+.loader { display: none; }
+.has-loader .loader {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: grid;
+	place-items: center;
+	background-color: var(--stock);
+	background-image: url("assets/paper/grain.webp");
+	background-size: 640px 640px;
+	background-blend-mode: multiply;
+	cursor: progress;
+}
+.has-loader .loader.is-gone { display: none; }
+.loader-art { position: relative; }
+.loader-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loader-wash { mix-blend-mode: multiply; }
+.dark-theme .loader-wash { mix-blend-mode: normal; }
+.loader.is-leaving { animation: loader-lift 0.65s cubic-bezier(0.7, 0, 0.25, 1) both; }
+.loader.is-leaving .loader-art { animation: loader-rise 0.65s cubic-bezier(0.55, 0, 0.3, 1) both; }
+.loader.is-covering { animation: loader-cover 0.42s cubic-bezier(0.6, 0, 0.3, 1) both; }
+@keyframes loader-lift { to { clip-path: inset(0 0 100% 0); } }
+@keyframes loader-rise { to { transform: translateY(-9vh); opacity: 0.35; } }
+@keyframes loader-cover { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 
 /* Image agrandie */
 
@@ -468,8 +500,6 @@ button:hover { text-decoration-thickness: 2px; }
 	.case-body > p,
 	.case-note,
 	.case-step,
-	.tool-list,
-	.project-page[data-layout="outils"] .case-note,
 	.plate,
 	.plate--small { grid-column: 1 / -1; }
 	.parcours > h2 { margin-bottom: 1.5rem; }
@@ -481,12 +511,12 @@ button:hover { text-decoration-thickness: 2px; }
 }
 
 @media (max-width: 860px) {
-	.tool { grid-template-columns: 1fr; row-gap: 0.25rem; padding: 0.8rem 0; }
+	.outils-title, .outils-lede, .outils-why section { grid-column: 1 / -1; }
+	.outils-links ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	body, .has-folio .folio-hint, .lightbox-overlay { transition: none; }
 	.will-lay, .plate.will-lay img, .deck-viewer.will-lay .deck-slide-image { opacity: 1; transform: none; clip-path: none; transition: none; }
-	.case-title, .case-lede, .case-facts { animation: none; }
-	::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+	.case-title, .outils-title, .case-lede, .case-facts { animation: none; }
 }

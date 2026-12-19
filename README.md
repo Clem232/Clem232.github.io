@@ -18,7 +18,9 @@ Chaque projet fait avec l'IA le précise sur sa page.
 - `index.html`, `folio.js` : l'accueil et le dépliant 3D (trame calculée dans le shader des feuilles)
 - `project.html`, `script.js` : les pages projet (contenus dans `projectDetails`), la langue, le thème, la taille du texte
 - `diaporama.html` : une sélection de projets en diaporama
-- `portfolio.css` : une seule encre sur deux papiers, transitions entre pages (`@view-transition`)
+- `outils.html` : la boîte à outils, une page courte (pourquoi, comment, liens vers `workplace/`)
+- `loader.js` : l'écran de chargement, une fleur à l'encre qui se dessine puis se colore à l'aquarelle (dessins dans `assets/*-original.jpg`)
+- `portfolio.css` : une seule encre sur deux papiers
 - `workplace/` : la boîte à outils (images, PDF, couleurs), qui tourne dans le navigateur
 
 Site statique, sans étape de construction. Pour le voir en local avec la 3D, servir le dossier (par exemple `python -m http.server`).
