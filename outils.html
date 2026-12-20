@@ -17,15 +17,12 @@
 				if (localStorage.getItem("portfolio-theme") === "dark") root.classList.add("dark-theme");
 				if (localStorage.getItem("portfolio-large-text") === "true") root.classList.add("large-text");
 			} catch (error) {}
-			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("has-loader");
 		})();
 	</script>
-	<link rel="stylesheet" href="portfolio.css?v=11">
-	<script src="script.js?v=15" defer></script>
+	<link rel="stylesheet" href="portfolio.css?v=12">
+	<script src="script.js?v=16" defer blocking="render"></script>
 </head>
 <body class="outils-page">
-	<div class="loader" aria-hidden="true"></div>
-	<script src="loader.js?v=2"></script>
 	<header class="page-head">
 		<a href="index.html?projet=outils" data-fr="Retour aux projets" data-en="Back to projects">Retour aux projets</a>
 		<div class="reading-tools">

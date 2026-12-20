@@ -39,12 +39,16 @@ const smooth = (value) => { const t = clamp(value); return t * t * (3 - 2 * t); 
 const between = (low, high, value) => smooth((value - low) / (high - low));
 const mix = (a, b, t) => a + (b - a) * t;
 const makeCanvas = (width, height) => Object.assign(document.createElement("canvas"), { width, height });
-const loadImage = (src) => new Promise((resolve, reject) => {
+// Décodées hors du fil principal : l'animation de chargement n'attend pas.
+const loadImage = async (src) => {
 	const image = new Image();
-	image.onload = () => resolve(image);
-	image.onerror = reject;
 	image.src = src;
-});
+	await image.decode();
+	return image;
+};
+const pause = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
+// Dessiné par le processeur : la carte graphique reste libre pour l'animation de chargement.
+const drawingContext = (target) => target.getContext("2d", { willReadFrequently: true });
 const hexToRgb = (hex) => {
 	const value = hex.trim().replace("#", "");
 	return [0, 2, 4].map((offset) => parseInt(value.slice(offset, offset + 2), 16));
@@ -59,14 +63,11 @@ if (folio && canvas && root.classList.contains("has-folio")) {
 }
 
 async function start() {
-	await Promise.all([
-		"300 120px", "400 40px", "700 40px", "italic 400 40px", "italic 300 40px"
-	].map((style) => document.fonts.load(`${style} "Inria Serif"`)));
-
 	const [grainImage, normalImage, images] = await Promise.all([
 		loadImage("assets/paper/grain.webp"),
 		loadImage("assets/paper/normal.webp"),
-		Promise.all(entries.map((entry) => (entry.dataset.image ? loadImage(entry.dataset.image) : null)))
+		Promise.all(entries.map((entry) => (entry.dataset.image ? loadImage(entry.dataset.image) : null))),
+		...["300 120px", "400 40px", "700 40px", "italic 400 40px", "italic 300 40px"].map((style) => document.fonts.load(`${style} "Inria Serif"`))
 	]);
 
 	const panels = [
@@ -179,7 +180,7 @@ async function start() {
 			else { sh = sw / targetRatio; sy = (image.naturalHeight - sh) * 0.3; }
 		}
 		const plate = makeCanvas(width, height);
-		const plateContext = plate.getContext("2d");
+		const plateContext = drawingContext(plate);
 		plateContext.imageSmoothingQuality = "high";
 		plateContext.drawImage(image, sx, sy, sw, sh, 0, 0, width, height);
 
@@ -343,12 +344,12 @@ async function start() {
 	function printPanel(panel, W, H, language, colors) {
 		const words = WORDS[language];
 		const sheet = makeCanvas(W, H);
-		const sheetContext = sheet.getContext("2d");
+		const sheetContext = drawingContext(sheet);
 		sheetContext.fillStyle = colors.sheet;
 		sheetContext.fillRect(0, 0, W, H);
 
 		const ink = makeCanvas(W, H);
-		const context = ink.getContext("2d");
+		const context = drawingContext(ink);
 		context.fillStyle = colors.ink;
 		context.textBaseline = "alphabetic";
 		context.fontKerning = "normal";
@@ -544,14 +545,37 @@ async function start() {
 		return texture;
 	}
 
-	function printAll() {
+	// Une feuille à la fois, pour laisser la page respirer ; elles changent toutes ensemble à la fin.
+	let printRun = 0;
+	async function printAll() {
+		const run = ++printRun;
 		const language = root.lang === "en" ? "en" : "fr";
 		const colors = palette();
 		const small = Math.min(window.innerWidth, window.innerHeight) < 620;
-		portrait = window.innerWidth / window.innerHeight < 0.82;
+		const upright = window.innerWidth / window.innerHeight < 0.82;
+		const W = upright ? (small ? 800 : 1000) : (small ? 1000 : 1500);
+		const H = upright ? Math.round(W * 1.3) : Math.round(W / 1.25);
+
+		const prints = [];
+		for (const { panel } of sheets) {
+			await pause();
+			if (run !== printRun) return;
+			const { sheet, printed } = printPanel(panel, W, H, language, colors);
+			const map = textureFrom(sheet);
+			renderer.initTexture(map);
+			const plate = printed?.plate;
+			if (plate && !plate.texture) {
+				// Valeurs brutes : le shader en tire la luminance, puis convertit la couleur lui-même.
+				plate.texture = new THREE.CanvasTexture(plate.plate);
+				plate.texture.colorSpace = THREE.NoColorSpace;
+				plate.texture.anisotropy = maxAnisotropy;
+				renderer.initTexture(plate.texture);
+			}
+			prints.push({ map, printed });
+		}
+
+		portrait = upright;
 		panelWidth = portrait ? 1 / 1.3 : 1.25;
-		const W = portrait ? (small ? 800 : 1000) : (small ? 1000 : 1500);
-		const H = portrait ? Math.round(W * 1.3) : Math.round(W / 1.25);
 		normalTexture.repeat.set(portrait ? 1.3 : 2.1, portrait ? 1.7 : 1.7);
 		backMaterial.color.set(colors.sheet);
 
@@ -560,20 +584,14 @@ async function start() {
 		shared.uDark.value = colors.dark ? 1 : 0;
 		shared.uGrainRepeat.value.set(W / grainImage.width, H / grainImage.height);
 
-		sheets.forEach((item) => {
-			const { sheet, printed } = printPanel(item.panel, W, H, language, colors);
+		sheets.forEach((item, index) => {
+			const { map, printed } = prints[index];
 			const previous = item.material.map;
-			item.material.map = textureFrom(sheet);
+			item.material.map = map;
 			previous?.dispose();
 			if (!previous) item.material.needsUpdate = true;
 			if (printed) {
 				const plate = printed.plate;
-				if (!plate.texture) {
-					// Valeurs brutes : le shader en tire la luminance, puis convertit la couleur lui-même.
-					plate.texture = new THREE.CanvasTexture(plate.plate);
-					plate.texture.colorSpace = THREE.NoColorSpace;
-					plate.texture.anisotropy = maxAnisotropy;
-				}
 				item.uniforms.uColor.value = plate.texture;
 				item.uniforms.uPlate.value.set(plate.plate.width, plate.plate.height);
 				item.uniforms.uLevels.value.set(plate.low, plate.span);
@@ -600,7 +618,9 @@ async function start() {
 	const pointer = new THREE.Vector2(9, 9);
 	const raycaster = new THREE.Raycaster();
 	let intro = null;
+	let zoom = 0; // 1 : on entre dans une feuille ; 0 : on en ressort
 	let leavingAction = null;
+	let ready = false;
 	let current = -1;
 
 	const headings = new Float32Array(count);
@@ -733,7 +753,7 @@ async function start() {
 	}
 
 	function schedule() {
-		if (!frameRequest) frameRequest = requestAnimationFrame(frame);
+		if (ready && !frameRequest) frameRequest = requestAnimationFrame(frame);
 	}
 
 	function damp(owner, key, target, speed, delta) {
@@ -757,11 +777,13 @@ async function start() {
 		frameRequest = 0;
 		const delta = Math.min(0.25, (now - lastFrame) / 1000 || 0.016);
 		lastFrame = now;
+		// Après une image lente, l'animation reprend où elle en était au lieu de sauter.
+		const step = Math.min(delta, 0.04);
 		let active = false;
 
 		// Le dépliant attend que l'écran de chargement se soit levé pour s'ouvrir.
 		if (intro && !(root.classList.contains("has-loader") && !window.portfolioLoaderDone)) {
-			intro.time += delta / intro.duration;
+			intro.time += step / intro.duration;
 			const t = clamp(intro.time);
 			const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 			state.open = mix(intro.from, 1, eased);
@@ -772,7 +794,7 @@ async function start() {
 		const before = state.focus;
 		active = damp(state, "focus", state.target, 7.5, delta) || active;
 		const speed = Math.abs(state.focus - before) / Math.max(delta, 0.001);
-		active = damp(state, "squeeze", leavingAction ? 0 : clamp(speed * 0.07, 0, 0.3), 5, delta) || active;
+		active = damp(state, "squeeze", zoom ? 0 : clamp(speed * 0.07, 0, 0.3), 5, delta) || active;
 		active = damp(state, "mouseX", state.mouseTargetX, 4, delta) || active;
 		active = damp(state, "mouseY", state.mouseTargetY, 4, delta) || active;
 
@@ -794,10 +816,11 @@ async function start() {
 			sheet.uniforms.uReveal.value = sheet.reveal;
 		});
 
-		if (leavingAction) {
-			state.leaving = clamp(state.leaving + delta / 0.62);
+		if (state.leaving !== zoom) {
+			state.leaving = clamp(state.leaving + (zoom ? step : -step) / 0.6);
 			active = true;
-			if (state.leaving >= 1) {
+			// La page suivante est demandée en cours de route : elle arrive quand la feuille remplit l'écran.
+			if (leavingAction && state.leaving >= 0.5) {
 				const action = leavingAction;
 				leavingAction = null;
 				action();
@@ -816,6 +839,7 @@ async function start() {
 		if (panel.kind === "end") return document.querySelector("#contact").scrollIntoView({ behavior: "instant" });
 		if (panel.entry.target === "_blank") return panel.entry.click();
 		leavingAction = () => panel.entry.click();
+		zoom = 1;
 		schedule();
 	}
 
@@ -920,12 +944,32 @@ async function start() {
 		entry.addEventListener("pointerleave", () => clearTimeout(previewTimer));
 	});
 
+	// En revenant d'une page projet, on ressort de la feuille de ce projet.
+	function comeBack(project) {
+		const index = entries.findIndex((entry) => [`project.html?project=${project}`, `${project}.html`].includes(entry.getAttribute("href")));
+		if (index >= 0) goToPanel(index + 1);
+		readScroll();
+		state.focus = state.target;
+		sheets.forEach((sheet, position) => {
+			sheet.reveal = 1 - between(0.08, 0.62, Math.abs(position - state.focus));
+		});
+		if (index >= 0) state.leaving = 1;
+		return index >= 0;
+	}
+	function returnedFrom() {
+		let project = null;
+		try {
+			project = sessionStorage.getItem("portfolio-retour");
+			sessionStorage.removeItem("portfolio-retour");
+		} catch {}
+		return project;
+	}
+
 	window.addEventListener("pageshow", (event) => {
 		if (!event.persisted) return;
-		state.leaving = 0;
+		zoom = 0;
 		leavingAction = null;
-		intro = { time: 0, from: 0.45, duration: 0.95 };
-		state.open = 0.45;
+		comeBack(returnedFrom());
 		schedule();
 	});
 
@@ -937,41 +981,30 @@ async function start() {
 		clearTimeout(resizeTimer);
 		resizeTimer = setTimeout(() => {
 			const nextPortrait = window.innerWidth / window.innerHeight < 0.82;
-			if (nextPortrait !== portrait) { printAll(); schedule(); }
+			if (nextPortrait !== portrait) reprint();
 		}, 200);
 	};
-	new ResizeObserver(onResize).observe(stage);
 
-	const reprint = () => { printAll(); schedule(); };
+	const reprint = () => printAll().then(schedule);
 	document.addEventListener("portfolio:language", reprint);
 	document.addEventListener("portfolio:theme", reprint);
 
-	printAll();
+	await printAll();
 	measure();
-	// En revenant d'une page projet, on retrouve le dépliant ouvert sur ce projet.
-	const returnedFrom = new URLSearchParams(location.search).get("projet");
-	const returning = entries.findIndex((entry) => [`project.html?project=${returnedFrom}`, `${returnedFrom}.html`].includes(entry.getAttribute("href")));
-	if (returning >= 0) window.scrollTo({ top: panelScroll(returning + 1), behavior: "instant" });
-	readScroll();
-	state.focus = state.target;
-	sheets.forEach((sheet, index) => {
-		sheet.reveal = 1 - between(0.08, 0.62, Math.abs(index - state.focus));
-	});
+	const returning = comeBack(returnedFrom() || new URLSearchParams(location.search).get("projet"));
 
-	let seenIntro = false;
-	try { seenIntro = sessionStorage.getItem("portfolio-unfolded") === "1"; } catch {}
-	if (!seenIntro && window.scrollY < stageTop + 8) {
+	// Première visite : le dépliant s'ouvre quand la fleur s'efface (loader.js).
+	if (root.classList.contains("has-loader") && !returning && window.scrollY < stageTop + 8) {
 		intro = { time: 0, from: 0, duration: 1.7 };
 		state.open = 0;
-		try { sessionStorage.setItem("portfolio-unfolded", "1"); } catch {}
-	} else if (returning >= 0) {
-		// Retour d'un projet : la feuille, repliée en partant, se rouvre sur lui.
-		intro = { time: 0, from: 0.45, duration: 0.95 };
-		state.open = 0.45;
 	}
 
+	// Tout est compilé et dessiné une première fois avant de se montrer.
+	await renderer.compileAsync(scene, camera);
+	ready = true;
+	frame(performance.now());
+	new ResizeObserver(onResize).observe(stage);
 	canvas.classList.add("is-ready");
-	document.dispatchEvent(new Event("portfolio:folio-ready"));
 	document.addEventListener("portfolio:loaded", schedule);
-	schedule();
+	document.dispatchEvent(new Event("portfolio:folio-ready"));
 }

@@ -20,24 +20,27 @@
 				if (localStorage.getItem("portfolio-theme") === "dark") root.classList.add("dark-theme");
 				if (localStorage.getItem("portfolio-large-text") === "true") root.classList.add("large-text");
 			} catch (error) {}
-			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("has-loader");
 			if (location.protocol === "file:") {
 				root.classList.add("is-local-file");
 				return;
 			}
-			var probe = document.createElement("canvas");
 			var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-			if (!calm && (probe.getContext("webgl2") || probe.getContext("webgl"))) root.classList.add("has-folio");
+			if (calm || !window.WebGL2RenderingContext) return;
+			root.classList.add("has-folio");
+			var seen = false;
+			try { seen = sessionStorage.getItem("portfolio-unfolded") === "1"; } catch (error) {}
+			if (!seen) root.classList.add("has-loader");
 		})();
 	</script>
-	<link rel="stylesheet" href="portfolio.css?v=11">
+	<link rel="stylesheet" href="portfolio.css?v=12">
 	<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
-	<script src="script.js?v=15" defer></script>
-	<script type="module" src="folio.js?v=5" onerror="document.documentElement.classList.remove('has-folio'); document.dispatchEvent(new Event('portfolio:folio-ready'))"></script>
+	<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+	<script src="script.js?v=16" defer blocking="render"></script>
+	<script type="module" src="folio.js?v=6" onerror="document.documentElement.classList.remove('has-folio'); document.dispatchEvent(new Event('portfolio:folio-ready'))"></script>
 </head>
 <body class="home">
 	<div class="loader" aria-hidden="true"></div>
-	<script src="loader.js?v=2"></script>
+	<script src="loader.js?v=3"></script>
 	<a class="skip-link" href="#sommaire" data-fr="Aller aux projets" data-en="Skip to projects">Aller aux projets</a>
 
 	<main id="main-content">
@@ -55,7 +58,6 @@
 						<nav class="site-nav" aria-label="Navigation principale" data-aria-fr="Navigation principale" data-aria-en="Main navigation">
 							<a href="#parcours" data-fr="Parcours" data-en="Background">Parcours</a>
 							<a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
-							<a href="diaporama.html" data-fr="Diaporama" data-en="Slideshow">Diaporama</a>
 							<a href="assets/CV_MASTER.pdf" target="_blank" rel="noopener noreferrer" data-fr="Mon CV" data-en="My CV">Mon CV</a>
 						</nav>
 						<div class="reading-tools">
