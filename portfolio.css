@@ -308,16 +308,16 @@ button:hover { text-decoration-thickness: 2px; }
 .case-step { grid-column: 5 / span 7; margin: clamp(2.6rem, 9vh, 5.5rem) 0 1rem; font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 300; line-height: 1.08; }
 .case-body > .case-step:first-child { margin-top: 0; }
 
-/* Boîte à outils : une page courte, pas un projet */
-.outils { padding: clamp(1.5rem, 5vh, 3.5rem) var(--gutter) clamp(3rem, 8vh, 5rem); }
-.outils-head,
-.outils-why,
-.outils-links {
+/* Boîte à outils : une application à télécharger. Les outils sont rangés dans un casier ; la même fleur
+   passe par chacun d'eux. Au repos, une seule encre ; la couleur vient avec le geste (classe .vif, script.js). */
+.outils { padding: clamp(0.8rem, 3vh, 2.2rem) var(--gutter) clamp(1.6rem, 4vh, 2.6rem); }
+.outils-head {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	column-gap: var(--column-gap);
+	align-items: end;
+	row-gap: 1.2rem;
 }
-.outils-head { align-items: end; row-gap: 1.2rem; }
 .outils-title {
 	grid-column: 1 / span 7;
 	font-size: clamp(3rem, 8.4vw, 8rem);
@@ -326,20 +326,150 @@ button:hover { text-decoration-thickness: 2px; }
 	letter-spacing: -0.022em;
 	margin-left: -0.04em;
 }
-.outils-lede { grid-column: 8 / -1; max-width: 22em; font-size: clamp(1.2rem, 1.9vw, 1.6rem); font-weight: 300; line-height: 1.3; }
-.outils-why { margin-top: clamp(2.2rem, 7vh, 4.5rem); row-gap: 2rem; }
-.outils-why section { grid-column: span 4; padding-top: 0.7rem; border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
-.outils-why h2 { margin-bottom: 0.45rem; font-size: 1.42rem; font-weight: 700; line-height: 1.2; }
-.outils-why p { max-width: 26em; }
-.outils-why .outils-message { border-top: 2px solid currentColor; }
-.outils-why .outils-message p { font-size: 1.12rem; line-height: 1.45; }
-.outils-links { margin-top: clamp(2.2rem, 7vh, 4.5rem); }
-.outils-links ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--column-gap); list-style: none; border-top: 2px solid currentColor; }
-.outils-links li { padding-top: 0.7rem; }
-.outils-links li a { display: block; font-size: clamp(1.15rem, 1.6vw, 1.42rem); font-weight: 300; line-height: 1.2; text-decoration: none; }
-.outils-links li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
-.outils-links li span { display: block; margin-top: 0.25rem; color: var(--ink-soft); font-size: 0.94rem; font-style: italic; line-height: 1.35; }
-.outils-more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: clamp(1.8rem, 5vh, 3rem); font-size: clamp(1.42rem, 2.5vw, 2rem); font-weight: 300; line-height: 1.26; }
+.outils-contexte { position: relative; z-index: 5; grid-column: 1 / span 6; max-width: 38em; line-height: 1.5; }
+/* Le (!) : une étiquette se pose sur le casier, au survol ou au clic */
+.precision { padding: 0 0.15em; font-weight: 700; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+.precision:hover, .precision[aria-expanded="true"] { background: var(--ink); color: var(--stock); }
+.precision-texte {
+	position: absolute;
+	top: calc(100% + 0.6rem);
+	left: 0;
+	padding: 0.9rem 1.1rem 1rem;
+	background: var(--sheet);
+	box-shadow: 0 0 0 1.5px var(--ink), 0 14px 26px -14px rgba(16, 22, 64, 0.55);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-0.35rem);
+	transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+p:has(> .precision[aria-expanded="true"]) + .precision-texte { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) {
+	p:has(> .precision:hover) + .precision-texte { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+.outils-prendre { grid-column: 8 / -1; grid-row: 1 / span 2; }
+.outils-lede { max-width: 21em; font-size: clamp(1.2rem, 1.75vw, 1.5rem); font-weight: 300; line-height: 1.3; }
+.outils-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.6rem; margin-top: 0.9rem; font-size: 1.12rem; line-height: 1.2; }
+.outils-charger,
+.pas-windows .outils-ligne {
+	padding: 0.4em 0.85em 0.45em;
+	box-shadow: inset 0 0 0 1px var(--ink);
+	text-decoration: none;
+	transition: box-shadow 0.25s ease;
+}
+/* Un simple filet ; au survol, il se double comme sur une étiquette d'herbier. */
+.outils-charger:hover,
+.pas-windows .outils-ligne:hover { box-shadow: inset 0 0 0 1px var(--ink), 0 0 0 3px var(--stock), 0 0 0 4px var(--ink); }
+.outils-charger:active,
+.pas-windows .outils-ligne:active { box-shadow: inset 0 0 0 2px var(--ink); }
+.outils-note { margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.4; }
+.note-apres, .note-ailleurs,
+.est-charge .note-avant,
+.pas-windows .note-avant, .pas-windows .outils-charger { display: none; }
+.est-charge .note-apres, .pas-windows .note-ailleurs { display: inline; }
+
+.casier {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	gap: 0.7rem;
+	height: clamp(25rem, calc(100vh - 22rem), 46rem);
+	margin-top: clamp(1.4rem, 4vh, 2.4rem);
+}
+.casier-detourer { grid-column: span 2; grid-row: span 2; }
+.casier-nuancier { grid-column: span 2; }
+.casier a {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	background: var(--sheet);
+	box-shadow: inset 0 2px 5px -1px rgba(16, 22, 64, 0.42), inset 0 0 0 1px rgba(16, 22, 64, 0.1);
+	text-decoration: none;
+}
+.casier a:focus-visible { outline-offset: 2px; }
+.casier-art { position: relative; flex: 1; display: grid; place-items: center; min-height: 0; overflow: hidden; container-type: size; }
+.casier-nom { padding: 0.5rem 0.9rem 0.7rem; font-size: clamp(1.15rem, 1.6vw, 1.42rem); font-weight: 300; line-height: 1.2; text-decoration: underline transparent 1px; text-underline-offset: 0.16em; transition: text-decoration-color 0.25s ease; }
+.casier a:is(:hover, :focus-visible) .casier-nom { text-decoration-color: currentColor; }
+.casier i { display: block; }
+.casier-art :is(span, i, img, b) { transition: transform 0.6s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.5s ease, background-color 0.5s ease; }
+
+/* La fleur : silhouette de papier, lavis, trait d'encre */
+.fleur { position: relative; display: block; height: 100%; aspect-ratio: 922 / 1028; }
+.fleur > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fleur-forme { background: var(--sheet); -webkit-mask: url("assets/outils/fleur-forme.webp") center / contain no-repeat; mask: url("assets/outils/fleur-forme.webp") center / contain no-repeat; }
+.fleur-trait { background: var(--ink); -webkit-mask: url("assets/outils/fleur-encre.webp") center / contain no-repeat; mask: url("assets/outils/fleur-encre.webp") center / contain no-repeat; }
+.fleur-lavis { opacity: 0; }
+.vif .fleur-lavis { opacity: 1; }
+.feuille { display: block; background: var(--sheet); box-shadow: 0 0 0 1.5px var(--ink); }
+
+/* Détourer : la coupe suit la souris, la trame du fond s'efface */
+.casier-detourer .casier-art { --coupe: 50%; display: block; }
+.casier-detourer .casier-art > i { position: absolute; inset: 0; transition: none; }
+.casier-detourer .fleur { position: absolute; left: 50%; top: 5%; height: 92%; translate: -50% 0; }
+.damier { background: repeating-conic-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 0 25%, transparent 0 50%) 0 0 / 2.2rem 2.2rem; }
+.fond { background: var(--ink); -webkit-mask: url("assets/outils/trame.webp") center / cover no-repeat; mask: url("assets/outils/trame.webp") center / cover no-repeat; clip-path: inset(0 calc(100% - var(--coupe)) 0 0); }
+.casier-detourer .casier-art > .coupe { left: var(--coupe); right: auto; width: 2px; margin-left: -1px; background: var(--ink); }
+.coupe::after { content: ""; position: absolute; left: 50%; top: 1.2rem; width: 0.85rem; height: 1.9rem; translate: -50% 0; background: var(--sheet); border: 2px solid var(--ink); }
+.casier-detourer .fleur-lavis { clip-path: inset(0); -webkit-mask: url("assets/outils/fleur-forme.webp") center / contain no-repeat; mask: url("assets/outils/fleur-forme.webp") center / contain no-repeat; }
+
+/* Compresser : une presse à fleurs */
+.presse { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 84cqh; width: min(78cqw, 92cqh); }
+.presse .planche { width: 100%; height: 5.5cqh; background: var(--ink); }
+.presse .feuille { height: 73cqh; width: 78%; display: grid; justify-items: center; box-shadow: none; transform-origin: bottom; }
+.presse::before, .presse::after { content: ""; position: absolute; top: -6cqh; bottom: 0; width: 2px; background: var(--ink); }
+.presse::before { left: 5%; }
+.presse::after { right: 5%; }
+.vif .presse .feuille { transform: scaleY(0.42); }
+.vif .presse .planche:first-child { transform: translateY(42.3cqh); }
+
+/* Convertir : la carte du dessous passe devant, dans l'autre format */
+.cartes { position: relative; height: 84cqh; width: min(82cqw, 100cqh); }
+.cartes .feuille { position: absolute; height: 82%; aspect-ratio: 3 / 4; display: grid; justify-items: center; }
+.cartes .fleur { height: auto; width: 88%; align-self: start; margin-top: 5%; }
+.cartes b { position: absolute; left: 0.5em; bottom: 0.25em; font-size: 9.5cqh; line-height: 1.2; }
+.carte-jpg { left: 0; top: 0; z-index: 1; }
+.carte-png { right: 0; bottom: 0; }
+.cartes .carte-png { background: var(--ink); color: var(--sheet); }
+.carte-png .fleur-trait { background: var(--sheet); }
+.carte-png .fleur-forme, .cartes .carte-jpg .fleur-forme { display: none; }
+.vif .carte-jpg { animation: passe-dessous 0.7s cubic-bezier(0.3, 0, 0.1, 1) forwards; }
+.vif .carte-png { animation: passe-dessus 0.7s cubic-bezier(0.3, 0, 0.1, 1) forwards; }
+@keyframes passe-dessous { 45% { transform: translateX(-9cqw) rotate(-4deg); z-index: 1; } 46% { z-index: 0; } to { transform: none; z-index: 0; } }
+@keyframes passe-dessus { 45% { transform: translateX(9cqw) rotate(4deg); z-index: 0; } 46% { z-index: 1; } to { transform: none; z-index: 1; } }
+
+/* PDF : trois pages séparées, une fleur quand elles se rejoignent */
+.pages { display: flex; height: 80cqh; }
+.pages .feuille { position: relative; width: calc(80cqh * 0.28); overflow: hidden; }
+.pages .fleur { position: absolute; top: 2%; height: 96%; left: 0; }
+.pages .feuille:nth-child(1) { transform: translate(-5cqw, -2cqh) rotate(-5deg); }
+.pages .feuille:nth-child(2) { transform: translateY(4cqh) rotate(1.5deg); }
+.pages .feuille:nth-child(3) { transform: translate(5cqw, -3cqh) rotate(5deg); }
+.pages .feuille:nth-child(1) .fleur { translate: -2% 0; }
+.pages .feuille:nth-child(2) .fleur { translate: -33.5% 0; }
+.pages .feuille:nth-child(3) .fleur { translate: -65% 0; }
+.vif .pages .feuille { transform: none; }
+
+/* Nuancier : des teintes d'encre, puis les couleurs du lavis */
+.lames { position: absolute; left: 50%; bottom: -34cqh; width: 0; height: 122cqh; }
+.lames i { position: absolute; left: -11cqh; bottom: 0; width: 22cqh; height: 100%; background: color-mix(in srgb, var(--ink) var(--t), var(--sheet)); box-shadow: 0 0 0 1.5px var(--sheet); transform-origin: 50% 92%; transform: rotate(calc(var(--n) * 13deg)); }
+.lames i:nth-child(1) { --n: -3; --t: 12%; --c: #7d6bbf; }
+.lames i:nth-child(2) { --n: -2; --t: 26%; --c: #4f86c6; }
+.lames i:nth-child(3) { --n: -1; --t: 40%; --c: #4f9d80; }
+.lames i:nth-child(4) { --n: 0; --t: 55%; --c: #a3bb5b; }
+.lames i:nth-child(5) { --n: 1; --t: 70%; --c: #f0c25a; }
+.lames i:nth-child(6) { --n: 2; --t: 85%; --c: #ea9150; }
+.lames i:nth-child(7) { --n: 3; --t: 100%; --c: #d8607f; }
+.vif .lames i { background: var(--c); transform: rotate(calc(var(--n) * 19deg)); }
+
+/* Codes QR : un vrai code, qui mène à cette page */
+.qr { position: relative; height: 82cqh; aspect-ratio: 1; }
+.qr svg { display: block; width: 100%; height: 100%; fill: var(--ink); shape-rendering: crispEdges; }
+.dark-theme .qr { padding: 5cqh; background: var(--ink); }
+.dark-theme .qr svg { fill: var(--stock); }
+.qr .fleur { position: absolute; left: 50%; top: 50%; height: 27%; translate: -50% -50%; }
+.dark-theme .qr .fleur-trait { background: var(--stock); }
+.dark-theme .qr .fleur-forme { display: none; }
+.vif .qr .fleur { transform: scale(1.12); }
 
 .plate { grid-column: 3 / -1; margin: clamp(1.6rem, 5vh, 3rem) 0; }
 .plate--small { grid-column: 5 / -1; }
@@ -392,7 +522,8 @@ button:hover { text-decoration-thickness: 2px; }
 
 .case-lede,
 .case-facts,
-.outils-lede { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+.outils-contexte,
+.outils-prendre { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
 
 /* En lisant : chaque bloc monte doucement quand il entre à l'écran. */
@@ -527,11 +658,15 @@ button:hover { text-decoration-thickness: 2px; }
 }
 
 @media (max-width: 860px) {
-	.outils-title, .outils-lede, .outils-why section { grid-column: 1 / -1; }
-	.outils-links ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.2rem; }
+	.outils-title, .outils-contexte, .outils-prendre { grid-column: 1 / -1; grid-row: auto; }
+	.casier { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; grid-auto-flow: dense; height: auto; }
+	.casier li { height: 13.5rem; }
+	.casier .casier-detourer { grid-row: auto; height: 23rem; }
+	.casier-detourer, .casier-nuancier { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.has-folio .folio-hint, .lightbox-overlay, .plate img { transition: none; }
-	.case-lede, .case-facts, .outils-lede { animation: none; }
+	.has-folio .folio-hint, .lightbox-overlay, .plate img, .precision-texte, .casier-art :is(span, i, img, b) { transition: none; }
+	.case-lede, .case-facts, .outils-contexte, .outils-prendre { animation: none; }
+	.vif .carte-jpg, .vif .carte-png { animation-duration: 1ms; }
 }

@@ -7,7 +7,7 @@
 window.IAWeb = (() => {
   const ICI = new URL('.', document.currentScript.src);
   const ORT = new URL('vendor/ort/', ICI).href;
-  const MODELE = new URL('../ia/isnet-web.onnx', ICI).href;
+  const MODELE = window.IA_MODELE || new URL('../ia/isnet-web.onnx', ICI).href; // l'application Windows donne l'adresse en ligne
   const CACHE = 'atelier-ia-v1';
   const COTE = 1024; // taille de travail du modèle
   const TAILLE = 90630536;
@@ -26,7 +26,7 @@ window.IAWeb = (() => {
       const garde = await cache.match(MODELE);
       if (garde) return await garde.arrayBuffer();
     } catch { cache = null; /* stockage indisponible (navigation privée) : on télécharge à chaque fois */ }
-    const r = await fetch(MODELE);
+    const r = await fetch(MODELE).catch(() => { throw new Error('le modèle d\'IA n\'a pas pu se télécharger. Il faut Internet la première fois seulement'); });
     if (!r.ok) throw new Error(`le modèle d'IA est introuvable (erreur ${r.status})`);
     const total = Number(r.headers.get('content-length')) || TAILLE;
     const lecteur = r.body.getReader(), morceaux = [];

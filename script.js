@@ -349,8 +349,8 @@ function setLanguage(language, announce = true) {
 	} else if (document.body.classList.contains("outils-page")) {
 		document.title = french ? "Boîte à outils, Klement Rrotaj" : "Toolbox, Klement Rrotaj";
 		if (description) description.content = french
-			? "Des outils pour les images, les PDF et les couleurs, qui tournent dans le navigateur, sans envoyer vos fichiers."
-			: "Tools for images, PDFs and colors that run in the browser, without uploading your files.";
+			? "Une application gratuite pour les images, les PDF et les couleurs, sans envoyer vos fichiers."
+			: "A free app for images, PDFs and colors, without uploading your files.";
 	} else {
 		document.title = "Klement Rrotaj, portfolio";
 		if (description) description.content = french
@@ -503,4 +503,44 @@ if (window.HTMLScriptElement?.supports?.("speculationrules")) {
 	rules.type = "speculationrules";
 	rules.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: ".entry:not([target]), .case-turn a, .page-head > a" }, eagerness: "moderate" }] });
 	document.head.append(rules);
+}
+
+// Boîte à outils : le casier s'anime au survol (au toucher : quand la case arrive au milieu de l'écran),
+// et la coupe du détourage suit la souris.
+if (document.body.classList.contains("outils-page")) {
+	const root = document.documentElement;
+	const system = navigator.userAgentData?.platform || navigator.platform || "";
+	if (!/^win/i.test(system)) root.classList.add("pas-windows");
+	document.getElementById("outils-charger")?.addEventListener("click", () => root.classList.add("est-charge"));
+
+	const more = document.getElementById("precision");
+	const showMore = (open) => more?.setAttribute("aria-expanded", String(open));
+	more?.addEventListener("click", () => showMore(more.getAttribute("aria-expanded") !== "true"));
+	document.addEventListener("keydown", (event) => { if (event.key === "Escape") showMore(false); });
+	document.addEventListener("click", (event) => { if (!event.target.closest(".outils-contexte")) showMore(false); });
+
+	const cases = document.querySelectorAll(".casier a");
+	if (window.matchMedia("(hover: hover)").matches) {
+		cases.forEach((tile) => {
+			const wake = () => tile.classList.add("vif");
+			const rest = () => { if (!tile.matches(":hover, :focus-visible")) tile.classList.remove("vif"); };
+			tile.addEventListener("pointerenter", wake);
+			tile.addEventListener("focus", () => { if (tile.matches(":focus-visible")) wake(); });
+			tile.addEventListener("pointerleave", rest);
+			tile.addEventListener("blur", rest);
+		});
+	} else {
+		const watcher = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => entry.target.classList.toggle("vif", entry.isIntersecting));
+		}, { rootMargin: "-30% 0px -30% 0px" });
+		cases.forEach((tile) => watcher.observe(tile));
+	}
+
+	const cutout = document.querySelector(".casier-detourer .casier-art");
+	cutout?.addEventListener("pointermove", (event) => {
+		if (event.pointerType === "touch") return;
+		const box = cutout.getBoundingClientRect();
+		const cut = (event.clientX - box.left) / box.width * 100;
+		cutout.style.setProperty("--coupe", `${Math.min(97, Math.max(3, cut)).toFixed(2)}%`);
+	});
 }

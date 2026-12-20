@@ -17,7 +17,8 @@ Chaque projet fait avec l'IA le précise sur sa page.
 
 - `index.html`, `folio.js` : l'accueil et le dépliant 3D (trame calculée dans le shader des feuilles)
 - `project.html`, `script.js` : les pages projet (contenus dans `projectDetails`), la langue, le thème, la taille du texte
-- `outils.html` : la boîte à outils, une page courte (pourquoi, comment, liens vers `workplace/`)
+- `outils.html` : la boîte à outils, présentée en images (une même fleur passe par les six outils, `assets/outils/`), avec le bouton de téléchargement
+- `telechargement/Boite-a-outils.exe` : la boîte à outils en application Windows, un seul fichier fait à partir de `workplace/`
 - `loader.js` : à la première arrivée, une fleur à l'encre pousse puis se colore à l'aquarelle (`assets/botanical/*-encre.webp` et `*-lavis.webp`) ; ensuite, on passe d'une page à l'autre par un fondu du navigateur (`@view-transition` dans `portfolio.css`)
 - `portfolio.css` : une seule encre sur deux papiers
 - `workplace/` : la boîte à outils (images, PDF, couleurs), qui tourne dans le navigateur
