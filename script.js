@@ -453,7 +453,7 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
 			lay.unobserve(record.target);
 		});
 	}, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-	const watch = (quiet) => document.querySelectorAll(".case-body > *, .case-links, .case-turn, .parcours-text > *, .parcours > h2").forEach((element) => {
+	const watch = (quiet) => document.querySelectorAll(".case-body > *, .case-links, .case-turn, .parcours-text > *, .parcours > h2, .savoirs-bloc > h3, .savoir, .stage, .outils-pourquoi > h2, .outils-pourquoi-texte > *").forEach((element) => {
 		if (element.dataset.lay) return;
 		element.dataset.lay = "1";
 		element.classList.add("will-lay");

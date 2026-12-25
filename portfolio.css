@@ -207,35 +207,103 @@ button:hover { text-decoration-thickness: 2px; }
 
 /* Le pli entre le dépliant et la suite de la page */
 
-.parcours {
+.parcours,
+.outils-pourquoi {
 	position: relative;
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	column-gap: var(--column-gap);
 	padding: clamp(5rem, 15vh, 10rem) var(--gutter);
 }
-.parcours::before {
+.parcours::before,
+.outils-pourquoi::before {
 	content: "";
 	position: absolute;
 	inset: 0 0 auto;
 	height: 9px;
 	background: linear-gradient(to bottom, rgba(20, 24, 60, 0.16), rgba(255, 255, 255, 0.2) 1px, rgba(255, 255, 255, 0) 9px);
 }
-.parcours > h2 { grid-column: 1 / span 4; font-size: clamp(2.4rem, 5.4vw, 4.2rem); font-weight: 300; line-height: 1.05; }
-.parcours-text { grid-column: 5 / span 7; max-width: 38em; }
-.parcours-text > p + p { margin-top: 0.9rem; }
-.lead { font-size: clamp(1.42rem, 2.5vw, 2rem); font-weight: 300; line-height: 1.26; margin-bottom: 1.6rem; }
+.parcours > h2,
+.outils-pourquoi > h2 { grid-column: 1 / span 4; font-size: clamp(2.4rem, 5.4vw, 4.2rem); font-weight: 300; line-height: 1.05; }
+.parcours-text,
+.outils-pourquoi-texte { grid-column: 5 / span 7; max-width: 38em; }
+.lead { font-size: clamp(1.42rem, 2.5vw, 2rem); font-weight: 300; line-height: 1.26; }
 
-.practical { margin-top: 1.5rem; }
-.practical summary { cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.practical p { margin-top: 0.8rem; }
-.practical ul { margin-top: 0.8rem; }
-.practical li + li { margin-top: 0.15rem; }
+/* Ce que je sais faire : un casier, comme celui de la boîte à outils. Chaque case a son dessin,
+   qui bouge au survol (le curseur va au bouton, le nuancier s'ouvre, le code s'écrit…). */
+.savoirs-bloc { grid-column: 1 / -1; margin-top: clamp(3.5rem, 10vh, 6rem); }
+.savoirs-bloc h3 { font-size: 1.42rem; font-weight: 300; }
+.savoirs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.7rem; margin-top: 1rem; }
+.savoir {
+	display: flex;
+	flex-direction: column;
+	padding: 1rem 1rem 1.15rem;
+	background: var(--sheet);
+	box-shadow: inset 0 2px 5px -1px rgba(16, 22, 64, 0.42), inset 0 0 0 1px rgba(16, 22, 64, 0.1);
+}
+.savoir-dessin {
+	display: block;
+	width: 100%;
+	height: clamp(5.5rem, 8vw, 7.5rem);
+	margin-bottom: 1rem;
+	overflow: visible;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+}
+.savoir-dessin .plein { fill: currentColor; }
+.savoir-dessin .papier { fill: var(--sheet); }
+.savoir-dessin .doux { fill: var(--ink-soft); }
+.savoir-dessin text { fill: currentColor; stroke: none; font-family: var(--serif); font-size: 56px; font-weight: 300; }
+.savoir-dessin pattern path { stroke-width: 1; }
+.savoir-dessin * { transform-box: fill-box; transition: transform 0.6s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.4s ease; }
+.savoir-nom { margin: 0; font-size: clamp(1.15rem, 1.5vw, 1.42rem); font-weight: 300; line-height: 1.2; text-decoration: underline transparent 1px; text-underline-offset: 0.16em; transition: text-decoration-color 0.25s ease; }
+.savoir:hover .savoir-nom { text-decoration-color: currentColor; }
+.savoir-outils { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.3; }
+.savoir-outils li { padding: 0.12em 0.45em 0.16em; box-shadow: inset 0 0 0 1px var(--ink); }
 
-.parcours-text h3 { margin-top: clamp(3rem, 8vh, 5rem); font-size: 1.42rem; font-weight: 300; }
-.savoirs { margin-top: 0.8rem; }
-.savoirs div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--column-gap); padding: 0.35rem 0; }
-.savoirs dt { font-weight: 700; }
+.savoir-dessin .ui-curseur { stroke-width: 1.2; }
+.savoir:hover .ui-curseur { transform: translate(-30px, 10px); }
+
+.savoir-dessin .lame { transform-origin: 50% 92%; }
+.savoir-dessin .lame:nth-of-type(1) { transform: rotate(24deg); }
+.savoir-dessin .lame:nth-of-type(2) { transform: rotate(16deg); }
+.savoir-dessin .lame:nth-of-type(3) { transform: rotate(8deg); }
+.savoir:hover .lame:nth-of-type(1) { transform: rotate(42deg); }
+.savoir:hover .lame:nth-of-type(2) { transform: rotate(28deg); }
+.savoir:hover .lame:nth-of-type(3) { transform: rotate(14deg); }
+
+.savoir-dessin .dev-frappe { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.5s steps(4, end); }
+.savoir-dessin .dev-caret { transition: transform 0.5s steps(4, end); }
+.savoir:hover .dev-frappe { stroke-dashoffset: 0; }
+.savoir:hover .dev-caret { transform: translateX(26px); }
+
+.savoir-dessin .cube-ombre { fill: var(--ink-soft); stroke: none; opacity: 0.35; transform-origin: center; }
+.savoir:hover .cube { transform: translateY(-7px); }
+.savoir:hover .cube-ombre { transform: scale(0.72); opacity: 0.2; }
+
+.savoir-dessin .a11y-anneau { stroke-width: 2; opacity: 0; }
+.savoir-dessin .a11y-contraste { transform-origin: center; }
+.savoir:hover .a11y-anneau { opacity: 1; }
+.savoir:hover .a11y-contraste { transform: rotate(180deg); }
+
+/* Pour un stage : visible d'emblée, rien à déplier */
+.stage { grid-column: 5 / span 7; max-width: 38em; margin-top: clamp(3.5rem, 10vh, 6rem); padding-top: 0.8rem; border-top: 2px solid currentColor; }
+.stage h3 { font-size: 1.42rem; font-weight: 700; line-height: 1.2; }
+.stage p { margin-top: 0.4rem; }
+.stage-liens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem var(--column-gap); margin-top: 0.9rem; }
+
+@media (max-width: 1100px) {
+	.savoirs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+	.savoir { grid-column: span 2; }
+	.savoir:nth-child(-n + 2) { grid-column: span 3; }
+}
+@media (max-width: 620px) {
+	.savoirs { grid-template-columns: minmax(0, 1fr); }
+	.savoir, .savoir:nth-child(-n + 2) { grid-column: auto; }
+	.savoir-dessin { height: 5.5rem; }
+	.stage-liens { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Pied de page : un aplat d'encre */
 
@@ -366,6 +434,11 @@ p:has(> .precision[aria-expanded="true"]) + .precision-texte { opacity: 1; visib
 .est-charge .note-avant,
 .pas-windows .note-avant, .pas-windows .outils-charger { display: none; }
 .est-charge .note-apres, .pas-windows .note-ailleurs { display: inline; }
+
+/* Sous le casier, le pourquoi : on tourne la feuille, comme pour le parcours de l'accueil. */
+.outils-pourquoi { margin: clamp(3rem, 10vh, 6rem) calc(-1 * var(--gutter)) 0; padding-block: clamp(3.5rem, 10vh, 6rem) clamp(1.5rem, 5vh, 3rem); }
+.outils-pourquoi-texte > p + p { margin-top: 0.9rem; }
+.outils-pourquoi-texte > .outils-conseil { margin-top: 1.8rem; font-size: clamp(1.42rem, 2.5vw, 2rem); font-weight: 300; line-height: 1.26; }
 
 .casier {
 	display: grid;
@@ -534,6 +607,10 @@ p:has(> .precision[aria-expanded="true"]) + .precision-texte { opacity: 1; visib
 	transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .will-lay.is-laid { opacity: 1; transform: none; }
+.savoir:nth-child(2) { transition-delay: 0.06s; }
+.savoir:nth-child(3) { transition-delay: 0.12s; }
+.savoir:nth-child(4) { transition-delay: 0.18s; }
+.savoir:nth-child(5) { transition-delay: 0.24s; }
 
 /* Première arrivée : la fleur à l'encre et son aquarelle (loader.js). */
 
@@ -642,6 +719,9 @@ p:has(> .precision[aria-expanded="true"]) + .precision-texte { opacity: 1; visib
 
 	.parcours > h2,
 	.parcours-text,
+	.stage,
+	.outils-pourquoi > h2,
+	.outils-pourquoi-texte,
 	.case-lede,
 	.case-facts,
 	.case-body > p,
@@ -649,10 +729,9 @@ p:has(> .precision[aria-expanded="true"]) + .precision-texte { opacity: 1; visib
 	.case-step,
 	.plate,
 	.plate--small { grid-column: 1 / -1; }
-	.parcours > h2 { margin-bottom: 1.5rem; }
+	.parcours > h2, .outils-pourquoi > h2 { margin-bottom: 1.5rem; }
 	.case-facts { grid-row: auto; }
 	.case-links { margin-left: 0; }
-	.savoirs div { grid-template-columns: 1fr; padding: 0.45rem 0; }
 	.entry { grid-template-columns: 6rem minmax(0, 1fr); }
 
 }
@@ -666,7 +745,7 @@ p:has(> .precision[aria-expanded="true"]) + .precision-texte { opacity: 1; visib
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.has-folio .folio-hint, .lightbox-overlay, .plate img, .precision-texte, .casier-art :is(span, i, img, b) { transition: none; }
+	.has-folio .folio-hint, .lightbox-overlay, .plate img, .precision-texte, .casier-art :is(span, i, img, b), .savoir .savoir-dessin * { transition: none; }
 	.case-lede, .case-facts, .outils-contexte, .outils-prendre { animation: none; }
 	.vif .carte-jpg, .vif .carte-png { animation-duration: 1ms; }
 }
